@@ -266,6 +266,7 @@ export type FeedingOrderByWithRelationInput = {
 
 export type FeedingWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  hiveVisitId_feedType?: Prisma.FeedingHiveVisitIdFeedTypeCompoundUniqueInput
   AND?: Prisma.FeedingWhereInput | Prisma.FeedingWhereInput[]
   OR?: Prisma.FeedingWhereInput[]
   NOT?: Prisma.FeedingWhereInput | Prisma.FeedingWhereInput[]
@@ -278,7 +279,7 @@ export type FeedingWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Feeding"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Feeding"> | Date | string
   hiveVisit?: Prisma.XOR<Prisma.HiveVisitScalarRelationFilter, Prisma.HiveVisitWhereInput>
-}, "id">
+}, "id" | "hiveVisitId_feedType">
 
 export type FeedingOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -403,6 +404,11 @@ export type FeedingListRelationFilter = {
 
 export type FeedingOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type FeedingHiveVisitIdFeedTypeCompoundUniqueInput = {
+  hiveVisitId: string
+  feedType: $Enums.FeedType
 }
 
 export type FeedingCountOrderByAggregateInput = {

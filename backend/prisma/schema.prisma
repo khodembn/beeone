@@ -140,21 +140,21 @@ enum HoneyHarvestUnit {
 // =====================================================
 
 model User {
-  id           String   @id @default(uuid())
+  id String @id @default(uuid())
 
-  fullName     String
+  fullName String
 
-  email        String?  @unique
-  phoneNumber  String   @unique
+  email       String? @unique
+  phoneNumber String  @unique
 
   passwordHash String
 
-  role         UserRole @default(BEEKEEPER)
+  role UserRole @default(BEEKEEPER)
 
-  apiaries      Apiary[]
+  apiaries Apiary[]
 
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@map("users")
 }
@@ -201,6 +201,8 @@ model Hive {
   frames   HiveFrame[]
   queens   Queen[]
   visits   HiveVisit[]
+  feedings Feeding[]
+  diseases Disease[]
   harvests HoneyHarvest[]
 
   createdAt DateTime @default(now())
@@ -315,12 +317,17 @@ model Feeding {
 
   notes String?
 
-  hiveVisitId String
-  hiveVisit   HiveVisit @relation(fields: [hiveVisitId], references: [id], onDelete: Cascade)
+  hiveId String
+  hive   Hive   @relation(fields: [hiveId], references: [id], onDelete: Cascade)
+
+  hiveVisitId String?
+  hiveVisit   HiveVisit? @relation(fields: [hiveVisitId], references: [id], onDelete: SetNull)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  @@unique([hiveVisitId, feedType])
+  @@index([hiveId])
   @@index([hiveVisitId])
   @@map("feedings")
 }
@@ -342,9 +349,11 @@ model Disease {
   diagnosisDate DateTime @db.Date
   isActive      Boolean  @default(true)
 
-  // Disease belongs to a specific hive visit
-  hiveVisitId String
-  hiveVisit   HiveVisit @relation(fields: [hiveVisitId], references: [id], onDelete: Cascade)
+  hiveId String
+  hive   Hive   @relation(fields: [hiveId], references: [id], onDelete: Cascade)
+
+  hiveVisitId String?
+  hiveVisit   HiveVisit? @relation(fields: [hiveVisitId], references: [id], onDelete: SetNull)
 
   photos     DiseasePhoto[]
   treatments Treatment[]
@@ -352,12 +361,12 @@ model Disease {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
- 
+  @@unique([hiveVisitId, diseaseType])
+  @@index([hiveId])
   @@index([hiveVisitId])
   @@index([diseaseType])
   @@index([isActive])
   @@index([diagnosisDate])
-  @@unique([hiveVisitId, diseaseType])
   @@map("diseases")
 }
 

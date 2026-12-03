@@ -11,6 +11,7 @@ import hiveFrameRoutes from "./modules/hive-frame/hive-frame.routes.js";
 import queenRoutes from "./modules/queen/queen.routes.js";
 import hiveVisitRoutes from "./modules/hive-visit/hive-visit.routes.js";
 import diseaseRoutes from "./modules/disease/disease.routes.js";
+import feedingRoutes from "./modules/feeding/feeding-routes.js";
 
 const app = express();
 
@@ -34,6 +35,7 @@ app.use("/api", hiveFrameRoutes);
 app.use("/api", queenRoutes);
 app.use("/api", hiveVisitRoutes);
 app.use("/api", diseaseRoutes);
+app.use("/api", feedingRoutes);
 
 
 app.use((req, res) => {

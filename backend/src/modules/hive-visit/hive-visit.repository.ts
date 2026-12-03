@@ -60,6 +60,33 @@ export const hiveVisitRepository = {
     });
   },
 
+  // Update hasFeed
+  async updateHasFeed(
+    id: string,
+    hasFeed: boolean,
+    tx?: Prisma.TransactionClient
+  ) {
+    if (tx) {
+      return tx.hiveVisit.update({
+        where: {
+          id,
+        },
+        data: {
+          hasFeed,
+        },
+      });
+    }
+
+    return prisma.hiveVisit.update({
+      where: {
+        id,
+      },
+      data: {
+        hasFeed,
+      },
+    });
+  },
+
   // Delete Hive Visit
   async delete(id: string) {
     return prisma.hiveVisit.delete({
