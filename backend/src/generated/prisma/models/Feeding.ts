@@ -41,6 +41,7 @@ export type FeedingMinAggregateOutputType = {
   amount: runtime.Decimal | null
   unit: $Enums.FeedUnit | null
   notes: string | null
+  hiveId: string | null
   hiveVisitId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -53,6 +54,7 @@ export type FeedingMaxAggregateOutputType = {
   amount: runtime.Decimal | null
   unit: $Enums.FeedUnit | null
   notes: string | null
+  hiveId: string | null
   hiveVisitId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -65,6 +67,7 @@ export type FeedingCountAggregateOutputType = {
   amount: number
   unit: number
   notes: number
+  hiveId: number
   hiveVisitId: number
   createdAt: number
   updatedAt: number
@@ -87,6 +90,7 @@ export type FeedingMinAggregateInputType = {
   amount?: true
   unit?: true
   notes?: true
+  hiveId?: true
   hiveVisitId?: true
   createdAt?: true
   updatedAt?: true
@@ -99,6 +103,7 @@ export type FeedingMaxAggregateInputType = {
   amount?: true
   unit?: true
   notes?: true
+  hiveId?: true
   hiveVisitId?: true
   createdAt?: true
   updatedAt?: true
@@ -111,6 +116,7 @@ export type FeedingCountAggregateInputType = {
   amount?: true
   unit?: true
   notes?: true
+  hiveId?: true
   hiveVisitId?: true
   createdAt?: true
   updatedAt?: true
@@ -210,7 +216,8 @@ export type FeedingGroupByOutputType = {
   amount: runtime.Decimal
   unit: $Enums.FeedUnit
   notes: string | null
-  hiveVisitId: string
+  hiveId: string
+  hiveVisitId: string | null
   createdAt: Date
   updatedAt: Date
   _count: FeedingCountAggregateOutputType | null
@@ -245,10 +252,12 @@ export type FeedingWhereInput = {
   amount?: Prisma.DecimalFilter<"Feeding"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.EnumFeedUnitFilter<"Feeding"> | $Enums.FeedUnit
   notes?: Prisma.StringNullableFilter<"Feeding"> | string | null
-  hiveVisitId?: Prisma.StringFilter<"Feeding"> | string
+  hiveId?: Prisma.StringFilter<"Feeding"> | string
+  hiveVisitId?: Prisma.StringNullableFilter<"Feeding"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Feeding"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Feeding"> | Date | string
-  hiveVisit?: Prisma.XOR<Prisma.HiveVisitScalarRelationFilter, Prisma.HiveVisitWhereInput>
+  hive?: Prisma.XOR<Prisma.HiveScalarRelationFilter, Prisma.HiveWhereInput>
+  hiveVisit?: Prisma.XOR<Prisma.HiveVisitNullableScalarRelationFilter, Prisma.HiveVisitWhereInput> | null
 }
 
 export type FeedingOrderByWithRelationInput = {
@@ -258,9 +267,11 @@ export type FeedingOrderByWithRelationInput = {
   amount?: Prisma.SortOrder
   unit?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
-  hiveVisitId?: Prisma.SortOrder
+  hiveId?: Prisma.SortOrder
+  hiveVisitId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  hive?: Prisma.HiveOrderByWithRelationInput
   hiveVisit?: Prisma.HiveVisitOrderByWithRelationInput
 }
 
@@ -275,10 +286,12 @@ export type FeedingWhereUniqueInput = Prisma.AtLeast<{
   amount?: Prisma.DecimalFilter<"Feeding"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.EnumFeedUnitFilter<"Feeding"> | $Enums.FeedUnit
   notes?: Prisma.StringNullableFilter<"Feeding"> | string | null
-  hiveVisitId?: Prisma.StringFilter<"Feeding"> | string
+  hiveId?: Prisma.StringFilter<"Feeding"> | string
+  hiveVisitId?: Prisma.StringNullableFilter<"Feeding"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Feeding"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Feeding"> | Date | string
-  hiveVisit?: Prisma.XOR<Prisma.HiveVisitScalarRelationFilter, Prisma.HiveVisitWhereInput>
+  hive?: Prisma.XOR<Prisma.HiveScalarRelationFilter, Prisma.HiveWhereInput>
+  hiveVisit?: Prisma.XOR<Prisma.HiveVisitNullableScalarRelationFilter, Prisma.HiveVisitWhereInput> | null
 }, "id" | "hiveVisitId_feedType">
 
 export type FeedingOrderByWithAggregationInput = {
@@ -288,7 +301,8 @@ export type FeedingOrderByWithAggregationInput = {
   amount?: Prisma.SortOrder
   unit?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
-  hiveVisitId?: Prisma.SortOrder
+  hiveId?: Prisma.SortOrder
+  hiveVisitId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.FeedingCountOrderByAggregateInput
@@ -308,7 +322,8 @@ export type FeedingScalarWhereWithAggregatesInput = {
   amount?: Prisma.DecimalWithAggregatesFilter<"Feeding"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.EnumFeedUnitWithAggregatesFilter<"Feeding"> | $Enums.FeedUnit
   notes?: Prisma.StringNullableWithAggregatesFilter<"Feeding"> | string | null
-  hiveVisitId?: Prisma.StringWithAggregatesFilter<"Feeding"> | string
+  hiveId?: Prisma.StringWithAggregatesFilter<"Feeding"> | string
+  hiveVisitId?: Prisma.StringNullableWithAggregatesFilter<"Feeding"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Feeding"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Feeding"> | Date | string
 }
@@ -322,7 +337,8 @@ export type FeedingCreateInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  hiveVisit: Prisma.HiveVisitCreateNestedOneWithoutFeedingsInput
+  hive: Prisma.HiveCreateNestedOneWithoutFeedingsInput
+  hiveVisit?: Prisma.HiveVisitCreateNestedOneWithoutFeedingsInput
 }
 
 export type FeedingUncheckedCreateInput = {
@@ -332,7 +348,8 @@ export type FeedingUncheckedCreateInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   unit: $Enums.FeedUnit
   notes?: string | null
-  hiveVisitId: string
+  hiveId: string
+  hiveVisitId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -346,7 +363,8 @@ export type FeedingUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  hiveVisit?: Prisma.HiveVisitUpdateOneRequiredWithoutFeedingsNestedInput
+  hive?: Prisma.HiveUpdateOneRequiredWithoutFeedingsNestedInput
+  hiveVisit?: Prisma.HiveVisitUpdateOneWithoutFeedingsNestedInput
 }
 
 export type FeedingUncheckedUpdateInput = {
@@ -356,7 +374,8 @@ export type FeedingUncheckedUpdateInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.EnumFeedUnitFieldUpdateOperationsInput | $Enums.FeedUnit
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  hiveVisitId?: Prisma.StringFieldUpdateOperationsInput | string
+  hiveId?: Prisma.StringFieldUpdateOperationsInput | string
+  hiveVisitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -368,7 +387,8 @@ export type FeedingCreateManyInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   unit: $Enums.FeedUnit
   notes?: string | null
-  hiveVisitId: string
+  hiveId: string
+  hiveVisitId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -391,7 +411,8 @@ export type FeedingUncheckedUpdateManyInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.EnumFeedUnitFieldUpdateOperationsInput | $Enums.FeedUnit
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  hiveVisitId?: Prisma.StringFieldUpdateOperationsInput | string
+  hiveId?: Prisma.StringFieldUpdateOperationsInput | string
+  hiveVisitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -418,6 +439,7 @@ export type FeedingCountOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   unit?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  hiveId?: Prisma.SortOrder
   hiveVisitId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -434,6 +456,7 @@ export type FeedingMaxOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   unit?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  hiveId?: Prisma.SortOrder
   hiveVisitId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -446,6 +469,7 @@ export type FeedingMinOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   unit?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  hiveId?: Prisma.SortOrder
   hiveVisitId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -453,6 +477,48 @@ export type FeedingMinOrderByAggregateInput = {
 
 export type FeedingSumOrderByAggregateInput = {
   amount?: Prisma.SortOrder
+}
+
+export type FeedingCreateNestedManyWithoutHiveInput = {
+  create?: Prisma.XOR<Prisma.FeedingCreateWithoutHiveInput, Prisma.FeedingUncheckedCreateWithoutHiveInput> | Prisma.FeedingCreateWithoutHiveInput[] | Prisma.FeedingUncheckedCreateWithoutHiveInput[]
+  connectOrCreate?: Prisma.FeedingCreateOrConnectWithoutHiveInput | Prisma.FeedingCreateOrConnectWithoutHiveInput[]
+  createMany?: Prisma.FeedingCreateManyHiveInputEnvelope
+  connect?: Prisma.FeedingWhereUniqueInput | Prisma.FeedingWhereUniqueInput[]
+}
+
+export type FeedingUncheckedCreateNestedManyWithoutHiveInput = {
+  create?: Prisma.XOR<Prisma.FeedingCreateWithoutHiveInput, Prisma.FeedingUncheckedCreateWithoutHiveInput> | Prisma.FeedingCreateWithoutHiveInput[] | Prisma.FeedingUncheckedCreateWithoutHiveInput[]
+  connectOrCreate?: Prisma.FeedingCreateOrConnectWithoutHiveInput | Prisma.FeedingCreateOrConnectWithoutHiveInput[]
+  createMany?: Prisma.FeedingCreateManyHiveInputEnvelope
+  connect?: Prisma.FeedingWhereUniqueInput | Prisma.FeedingWhereUniqueInput[]
+}
+
+export type FeedingUpdateManyWithoutHiveNestedInput = {
+  create?: Prisma.XOR<Prisma.FeedingCreateWithoutHiveInput, Prisma.FeedingUncheckedCreateWithoutHiveInput> | Prisma.FeedingCreateWithoutHiveInput[] | Prisma.FeedingUncheckedCreateWithoutHiveInput[]
+  connectOrCreate?: Prisma.FeedingCreateOrConnectWithoutHiveInput | Prisma.FeedingCreateOrConnectWithoutHiveInput[]
+  upsert?: Prisma.FeedingUpsertWithWhereUniqueWithoutHiveInput | Prisma.FeedingUpsertWithWhereUniqueWithoutHiveInput[]
+  createMany?: Prisma.FeedingCreateManyHiveInputEnvelope
+  set?: Prisma.FeedingWhereUniqueInput | Prisma.FeedingWhereUniqueInput[]
+  disconnect?: Prisma.FeedingWhereUniqueInput | Prisma.FeedingWhereUniqueInput[]
+  delete?: Prisma.FeedingWhereUniqueInput | Prisma.FeedingWhereUniqueInput[]
+  connect?: Prisma.FeedingWhereUniqueInput | Prisma.FeedingWhereUniqueInput[]
+  update?: Prisma.FeedingUpdateWithWhereUniqueWithoutHiveInput | Prisma.FeedingUpdateWithWhereUniqueWithoutHiveInput[]
+  updateMany?: Prisma.FeedingUpdateManyWithWhereWithoutHiveInput | Prisma.FeedingUpdateManyWithWhereWithoutHiveInput[]
+  deleteMany?: Prisma.FeedingScalarWhereInput | Prisma.FeedingScalarWhereInput[]
+}
+
+export type FeedingUncheckedUpdateManyWithoutHiveNestedInput = {
+  create?: Prisma.XOR<Prisma.FeedingCreateWithoutHiveInput, Prisma.FeedingUncheckedCreateWithoutHiveInput> | Prisma.FeedingCreateWithoutHiveInput[] | Prisma.FeedingUncheckedCreateWithoutHiveInput[]
+  connectOrCreate?: Prisma.FeedingCreateOrConnectWithoutHiveInput | Prisma.FeedingCreateOrConnectWithoutHiveInput[]
+  upsert?: Prisma.FeedingUpsertWithWhereUniqueWithoutHiveInput | Prisma.FeedingUpsertWithWhereUniqueWithoutHiveInput[]
+  createMany?: Prisma.FeedingCreateManyHiveInputEnvelope
+  set?: Prisma.FeedingWhereUniqueInput | Prisma.FeedingWhereUniqueInput[]
+  disconnect?: Prisma.FeedingWhereUniqueInput | Prisma.FeedingWhereUniqueInput[]
+  delete?: Prisma.FeedingWhereUniqueInput | Prisma.FeedingWhereUniqueInput[]
+  connect?: Prisma.FeedingWhereUniqueInput | Prisma.FeedingWhereUniqueInput[]
+  update?: Prisma.FeedingUpdateWithWhereUniqueWithoutHiveInput | Prisma.FeedingUpdateWithWhereUniqueWithoutHiveInput[]
+  updateMany?: Prisma.FeedingUpdateManyWithWhereWithoutHiveInput | Prisma.FeedingUpdateManyWithWhereWithoutHiveInput[]
+  deleteMany?: Prisma.FeedingScalarWhereInput | Prisma.FeedingScalarWhereInput[]
 }
 
 export type FeedingCreateNestedManyWithoutHiveVisitInput = {
@@ -505,6 +571,72 @@ export type EnumFeedUnitFieldUpdateOperationsInput = {
   set?: $Enums.FeedUnit
 }
 
+export type FeedingCreateWithoutHiveInput = {
+  id?: string
+  feedType: $Enums.FeedType
+  customFeedType?: string | null
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unit: $Enums.FeedUnit
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  hiveVisit?: Prisma.HiveVisitCreateNestedOneWithoutFeedingsInput
+}
+
+export type FeedingUncheckedCreateWithoutHiveInput = {
+  id?: string
+  feedType: $Enums.FeedType
+  customFeedType?: string | null
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unit: $Enums.FeedUnit
+  notes?: string | null
+  hiveVisitId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type FeedingCreateOrConnectWithoutHiveInput = {
+  where: Prisma.FeedingWhereUniqueInput
+  create: Prisma.XOR<Prisma.FeedingCreateWithoutHiveInput, Prisma.FeedingUncheckedCreateWithoutHiveInput>
+}
+
+export type FeedingCreateManyHiveInputEnvelope = {
+  data: Prisma.FeedingCreateManyHiveInput | Prisma.FeedingCreateManyHiveInput[]
+  skipDuplicates?: boolean
+}
+
+export type FeedingUpsertWithWhereUniqueWithoutHiveInput = {
+  where: Prisma.FeedingWhereUniqueInput
+  update: Prisma.XOR<Prisma.FeedingUpdateWithoutHiveInput, Prisma.FeedingUncheckedUpdateWithoutHiveInput>
+  create: Prisma.XOR<Prisma.FeedingCreateWithoutHiveInput, Prisma.FeedingUncheckedCreateWithoutHiveInput>
+}
+
+export type FeedingUpdateWithWhereUniqueWithoutHiveInput = {
+  where: Prisma.FeedingWhereUniqueInput
+  data: Prisma.XOR<Prisma.FeedingUpdateWithoutHiveInput, Prisma.FeedingUncheckedUpdateWithoutHiveInput>
+}
+
+export type FeedingUpdateManyWithWhereWithoutHiveInput = {
+  where: Prisma.FeedingScalarWhereInput
+  data: Prisma.XOR<Prisma.FeedingUpdateManyMutationInput, Prisma.FeedingUncheckedUpdateManyWithoutHiveInput>
+}
+
+export type FeedingScalarWhereInput = {
+  AND?: Prisma.FeedingScalarWhereInput | Prisma.FeedingScalarWhereInput[]
+  OR?: Prisma.FeedingScalarWhereInput[]
+  NOT?: Prisma.FeedingScalarWhereInput | Prisma.FeedingScalarWhereInput[]
+  id?: Prisma.StringFilter<"Feeding"> | string
+  feedType?: Prisma.EnumFeedTypeFilter<"Feeding"> | $Enums.FeedType
+  customFeedType?: Prisma.StringNullableFilter<"Feeding"> | string | null
+  amount?: Prisma.DecimalFilter<"Feeding"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unit?: Prisma.EnumFeedUnitFilter<"Feeding"> | $Enums.FeedUnit
+  notes?: Prisma.StringNullableFilter<"Feeding"> | string | null
+  hiveId?: Prisma.StringFilter<"Feeding"> | string
+  hiveVisitId?: Prisma.StringNullableFilter<"Feeding"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Feeding"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Feeding"> | Date | string
+}
+
 export type FeedingCreateWithoutHiveVisitInput = {
   id?: string
   feedType: $Enums.FeedType
@@ -514,6 +646,7 @@ export type FeedingCreateWithoutHiveVisitInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hive: Prisma.HiveCreateNestedOneWithoutFeedingsInput
 }
 
 export type FeedingUncheckedCreateWithoutHiveVisitInput = {
@@ -523,6 +656,7 @@ export type FeedingUncheckedCreateWithoutHiveVisitInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   unit: $Enums.FeedUnit
   notes?: string | null
+  hiveId: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -553,19 +687,52 @@ export type FeedingUpdateManyWithWhereWithoutHiveVisitInput = {
   data: Prisma.XOR<Prisma.FeedingUpdateManyMutationInput, Prisma.FeedingUncheckedUpdateManyWithoutHiveVisitInput>
 }
 
-export type FeedingScalarWhereInput = {
-  AND?: Prisma.FeedingScalarWhereInput | Prisma.FeedingScalarWhereInput[]
-  OR?: Prisma.FeedingScalarWhereInput[]
-  NOT?: Prisma.FeedingScalarWhereInput | Prisma.FeedingScalarWhereInput[]
-  id?: Prisma.StringFilter<"Feeding"> | string
-  feedType?: Prisma.EnumFeedTypeFilter<"Feeding"> | $Enums.FeedType
-  customFeedType?: Prisma.StringNullableFilter<"Feeding"> | string | null
-  amount?: Prisma.DecimalFilter<"Feeding"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unit?: Prisma.EnumFeedUnitFilter<"Feeding"> | $Enums.FeedUnit
-  notes?: Prisma.StringNullableFilter<"Feeding"> | string | null
-  hiveVisitId?: Prisma.StringFilter<"Feeding"> | string
-  createdAt?: Prisma.DateTimeFilter<"Feeding"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Feeding"> | Date | string
+export type FeedingCreateManyHiveInput = {
+  id?: string
+  feedType: $Enums.FeedType
+  customFeedType?: string | null
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unit: $Enums.FeedUnit
+  notes?: string | null
+  hiveVisitId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type FeedingUpdateWithoutHiveInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  feedType?: Prisma.EnumFeedTypeFieldUpdateOperationsInput | $Enums.FeedType
+  customFeedType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unit?: Prisma.EnumFeedUnitFieldUpdateOperationsInput | $Enums.FeedUnit
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hiveVisit?: Prisma.HiveVisitUpdateOneWithoutFeedingsNestedInput
+}
+
+export type FeedingUncheckedUpdateWithoutHiveInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  feedType?: Prisma.EnumFeedTypeFieldUpdateOperationsInput | $Enums.FeedType
+  customFeedType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unit?: Prisma.EnumFeedUnitFieldUpdateOperationsInput | $Enums.FeedUnit
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hiveVisitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type FeedingUncheckedUpdateManyWithoutHiveInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  feedType?: Prisma.EnumFeedTypeFieldUpdateOperationsInput | $Enums.FeedType
+  customFeedType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unit?: Prisma.EnumFeedUnitFieldUpdateOperationsInput | $Enums.FeedUnit
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hiveVisitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type FeedingCreateManyHiveVisitInput = {
@@ -575,6 +742,7 @@ export type FeedingCreateManyHiveVisitInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   unit: $Enums.FeedUnit
   notes?: string | null
+  hiveId: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -588,6 +756,7 @@ export type FeedingUpdateWithoutHiveVisitInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hive?: Prisma.HiveUpdateOneRequiredWithoutFeedingsNestedInput
 }
 
 export type FeedingUncheckedUpdateWithoutHiveVisitInput = {
@@ -597,6 +766,7 @@ export type FeedingUncheckedUpdateWithoutHiveVisitInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.EnumFeedUnitFieldUpdateOperationsInput | $Enums.FeedUnit
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hiveId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -608,6 +778,7 @@ export type FeedingUncheckedUpdateManyWithoutHiveVisitInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.EnumFeedUnitFieldUpdateOperationsInput | $Enums.FeedUnit
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hiveId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -621,10 +792,12 @@ export type FeedingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   amount?: boolean
   unit?: boolean
   notes?: boolean
+  hiveId?: boolean
   hiveVisitId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  hiveVisit?: boolean | Prisma.HiveVisitDefaultArgs<ExtArgs>
+  hive?: boolean | Prisma.HiveDefaultArgs<ExtArgs>
+  hiveVisit?: boolean | Prisma.Feeding$hiveVisitArgs<ExtArgs>
 }, ExtArgs["result"]["feeding"]>
 
 export type FeedingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -634,10 +807,12 @@ export type FeedingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   amount?: boolean
   unit?: boolean
   notes?: boolean
+  hiveId?: boolean
   hiveVisitId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  hiveVisit?: boolean | Prisma.HiveVisitDefaultArgs<ExtArgs>
+  hive?: boolean | Prisma.HiveDefaultArgs<ExtArgs>
+  hiveVisit?: boolean | Prisma.Feeding$hiveVisitArgs<ExtArgs>
 }, ExtArgs["result"]["feeding"]>
 
 export type FeedingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -647,10 +822,12 @@ export type FeedingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   amount?: boolean
   unit?: boolean
   notes?: boolean
+  hiveId?: boolean
   hiveVisitId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  hiveVisit?: boolean | Prisma.HiveVisitDefaultArgs<ExtArgs>
+  hive?: boolean | Prisma.HiveDefaultArgs<ExtArgs>
+  hiveVisit?: boolean | Prisma.Feeding$hiveVisitArgs<ExtArgs>
 }, ExtArgs["result"]["feeding"]>
 
 export type FeedingSelectScalar = {
@@ -660,26 +837,31 @@ export type FeedingSelectScalar = {
   amount?: boolean
   unit?: boolean
   notes?: boolean
+  hiveId?: boolean
   hiveVisitId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type FeedingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "feedType" | "customFeedType" | "amount" | "unit" | "notes" | "hiveVisitId" | "createdAt" | "updatedAt", ExtArgs["result"]["feeding"]>
+export type FeedingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "feedType" | "customFeedType" | "amount" | "unit" | "notes" | "hiveId" | "hiveVisitId" | "createdAt" | "updatedAt", ExtArgs["result"]["feeding"]>
 export type FeedingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  hiveVisit?: boolean | Prisma.HiveVisitDefaultArgs<ExtArgs>
+  hive?: boolean | Prisma.HiveDefaultArgs<ExtArgs>
+  hiveVisit?: boolean | Prisma.Feeding$hiveVisitArgs<ExtArgs>
 }
 export type FeedingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  hiveVisit?: boolean | Prisma.HiveVisitDefaultArgs<ExtArgs>
+  hive?: boolean | Prisma.HiveDefaultArgs<ExtArgs>
+  hiveVisit?: boolean | Prisma.Feeding$hiveVisitArgs<ExtArgs>
 }
 export type FeedingIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  hiveVisit?: boolean | Prisma.HiveVisitDefaultArgs<ExtArgs>
+  hive?: boolean | Prisma.HiveDefaultArgs<ExtArgs>
+  hiveVisit?: boolean | Prisma.Feeding$hiveVisitArgs<ExtArgs>
 }
 
 export type $FeedingPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Feeding"
   objects: {
-    hiveVisit: Prisma.$HiveVisitPayload<ExtArgs>
+    hive: Prisma.$HivePayload<ExtArgs>
+    hiveVisit: Prisma.$HiveVisitPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -688,7 +870,8 @@ export type $FeedingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     amount: runtime.Decimal
     unit: $Enums.FeedUnit
     notes: string | null
-    hiveVisitId: string
+    hiveId: string
+    hiveVisitId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["feeding"]>
@@ -1085,7 +1268,8 @@ readonly fields: FeedingFieldRefs;
  */
 export interface Prisma__FeedingClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  hiveVisit<T extends Prisma.HiveVisitDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HiveVisitDefaultArgs<ExtArgs>>): Prisma.Prisma__HiveVisitClient<runtime.Types.Result.GetResult<Prisma.$HiveVisitPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  hive<T extends Prisma.HiveDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HiveDefaultArgs<ExtArgs>>): Prisma.Prisma__HiveClient<runtime.Types.Result.GetResult<Prisma.$HivePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  hiveVisit<T extends Prisma.Feeding$hiveVisitArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Feeding$hiveVisitArgs<ExtArgs>>): Prisma.Prisma__HiveVisitClient<runtime.Types.Result.GetResult<Prisma.$HiveVisitPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1121,6 +1305,7 @@ export interface FeedingFieldRefs {
   readonly amount: Prisma.FieldRef<"Feeding", 'Decimal'>
   readonly unit: Prisma.FieldRef<"Feeding", 'FeedUnit'>
   readonly notes: Prisma.FieldRef<"Feeding", 'String'>
+  readonly hiveId: Prisma.FieldRef<"Feeding", 'String'>
   readonly hiveVisitId: Prisma.FieldRef<"Feeding", 'String'>
   readonly createdAt: Prisma.FieldRef<"Feeding", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Feeding", 'DateTime'>
@@ -1522,6 +1707,25 @@ export type FeedingDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Feedings to delete.
    */
   limit?: number
+}
+
+/**
+ * Feeding.hiveVisit
+ */
+export type Feeding$hiveVisitArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the HiveVisit
+   */
+  select?: Prisma.HiveVisitSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the HiveVisit
+   */
+  omit?: Prisma.HiveVisitOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HiveVisitInclude<ExtArgs> | null
+  where?: Prisma.HiveVisitWhereInput
 }
 
 /**

@@ -12,6 +12,7 @@ import queenRoutes from "./modules/queen/queen.routes.js";
 import hiveVisitRoutes from "./modules/hive-visit/hive-visit.routes.js";
 import diseaseRoutes from "./modules/disease/disease.routes.js";
 import feedingRoutes from "./modules/feeding/feeding-routes.js";
+import diseasePhotoRoutes from "./modules/disease-photo/disease-photo.routes.js";
 
 const app = express();
 
@@ -36,7 +37,7 @@ app.use("/api", queenRoutes);
 app.use("/api", hiveVisitRoutes);
 app.use("/api", diseaseRoutes);
 app.use("/api", feedingRoutes);
-
+app.use("/api", diseasePhotoRoutes);
 
 app.use((req, res) => {
   return res.status(404).json({

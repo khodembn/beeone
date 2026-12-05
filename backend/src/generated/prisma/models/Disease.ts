@@ -33,6 +33,7 @@ export type DiseaseMinAggregateOutputType = {
   notes: string | null
   diagnosisDate: Date | null
   isActive: boolean | null
+  hiveId: string | null
   hiveVisitId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -47,6 +48,7 @@ export type DiseaseMaxAggregateOutputType = {
   notes: string | null
   diagnosisDate: Date | null
   isActive: boolean | null
+  hiveId: string | null
   hiveVisitId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -61,6 +63,7 @@ export type DiseaseCountAggregateOutputType = {
   notes: number
   diagnosisDate: number
   isActive: number
+  hiveId: number
   hiveVisitId: number
   createdAt: number
   updatedAt: number
@@ -77,6 +80,7 @@ export type DiseaseMinAggregateInputType = {
   notes?: true
   diagnosisDate?: true
   isActive?: true
+  hiveId?: true
   hiveVisitId?: true
   createdAt?: true
   updatedAt?: true
@@ -91,6 +95,7 @@ export type DiseaseMaxAggregateInputType = {
   notes?: true
   diagnosisDate?: true
   isActive?: true
+  hiveId?: true
   hiveVisitId?: true
   createdAt?: true
   updatedAt?: true
@@ -105,6 +110,7 @@ export type DiseaseCountAggregateInputType = {
   notes?: true
   diagnosisDate?: true
   isActive?: true
+  hiveId?: true
   hiveVisitId?: true
   createdAt?: true
   updatedAt?: true
@@ -192,7 +198,8 @@ export type DiseaseGroupByOutputType = {
   notes: string | null
   diagnosisDate: Date
   isActive: boolean
-  hiveVisitId: string
+  hiveId: string
+  hiveVisitId: string | null
   createdAt: Date
   updatedAt: Date
   _count: DiseaseCountAggregateOutputType | null
@@ -227,10 +234,12 @@ export type DiseaseWhereInput = {
   notes?: Prisma.StringNullableFilter<"Disease"> | string | null
   diagnosisDate?: Prisma.DateTimeFilter<"Disease"> | Date | string
   isActive?: Prisma.BoolFilter<"Disease"> | boolean
-  hiveVisitId?: Prisma.StringFilter<"Disease"> | string
+  hiveId?: Prisma.StringFilter<"Disease"> | string
+  hiveVisitId?: Prisma.StringNullableFilter<"Disease"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Disease"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Disease"> | Date | string
-  hiveVisit?: Prisma.XOR<Prisma.HiveVisitScalarRelationFilter, Prisma.HiveVisitWhereInput>
+  hive?: Prisma.XOR<Prisma.HiveScalarRelationFilter, Prisma.HiveWhereInput>
+  hiveVisit?: Prisma.XOR<Prisma.HiveVisitNullableScalarRelationFilter, Prisma.HiveVisitWhereInput> | null
   photos?: Prisma.DiseasePhotoListRelationFilter
   treatments?: Prisma.TreatmentListRelationFilter
 }
@@ -244,9 +253,11 @@ export type DiseaseOrderByWithRelationInput = {
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   diagnosisDate?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  hiveVisitId?: Prisma.SortOrder
+  hiveId?: Prisma.SortOrder
+  hiveVisitId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  hive?: Prisma.HiveOrderByWithRelationInput
   hiveVisit?: Prisma.HiveVisitOrderByWithRelationInput
   photos?: Prisma.DiseasePhotoOrderByRelationAggregateInput
   treatments?: Prisma.TreatmentOrderByRelationAggregateInput
@@ -265,10 +276,12 @@ export type DiseaseWhereUniqueInput = Prisma.AtLeast<{
   notes?: Prisma.StringNullableFilter<"Disease"> | string | null
   diagnosisDate?: Prisma.DateTimeFilter<"Disease"> | Date | string
   isActive?: Prisma.BoolFilter<"Disease"> | boolean
-  hiveVisitId?: Prisma.StringFilter<"Disease"> | string
+  hiveId?: Prisma.StringFilter<"Disease"> | string
+  hiveVisitId?: Prisma.StringNullableFilter<"Disease"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Disease"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Disease"> | Date | string
-  hiveVisit?: Prisma.XOR<Prisma.HiveVisitScalarRelationFilter, Prisma.HiveVisitWhereInput>
+  hive?: Prisma.XOR<Prisma.HiveScalarRelationFilter, Prisma.HiveWhereInput>
+  hiveVisit?: Prisma.XOR<Prisma.HiveVisitNullableScalarRelationFilter, Prisma.HiveVisitWhereInput> | null
   photos?: Prisma.DiseasePhotoListRelationFilter
   treatments?: Prisma.TreatmentListRelationFilter
 }, "id" | "hiveVisitId_diseaseType">
@@ -282,7 +295,8 @@ export type DiseaseOrderByWithAggregationInput = {
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   diagnosisDate?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  hiveVisitId?: Prisma.SortOrder
+  hiveId?: Prisma.SortOrder
+  hiveVisitId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.DiseaseCountOrderByAggregateInput
@@ -302,7 +316,8 @@ export type DiseaseScalarWhereWithAggregatesInput = {
   notes?: Prisma.StringNullableWithAggregatesFilter<"Disease"> | string | null
   diagnosisDate?: Prisma.DateTimeWithAggregatesFilter<"Disease"> | Date | string
   isActive?: Prisma.BoolWithAggregatesFilter<"Disease"> | boolean
-  hiveVisitId?: Prisma.StringWithAggregatesFilter<"Disease"> | string
+  hiveId?: Prisma.StringWithAggregatesFilter<"Disease"> | string
+  hiveVisitId?: Prisma.StringNullableWithAggregatesFilter<"Disease"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Disease"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Disease"> | Date | string
 }
@@ -318,7 +333,8 @@ export type DiseaseCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  hiveVisit: Prisma.HiveVisitCreateNestedOneWithoutDiseasesInput
+  hive: Prisma.HiveCreateNestedOneWithoutDiseasesInput
+  hiveVisit?: Prisma.HiveVisitCreateNestedOneWithoutDiseasesInput
   photos?: Prisma.DiseasePhotoCreateNestedManyWithoutDiseaseInput
   treatments?: Prisma.TreatmentCreateNestedManyWithoutDiseaseInput
 }
@@ -332,7 +348,8 @@ export type DiseaseUncheckedCreateInput = {
   notes?: string | null
   diagnosisDate: Date | string
   isActive?: boolean
-  hiveVisitId: string
+  hiveId: string
+  hiveVisitId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   photos?: Prisma.DiseasePhotoUncheckedCreateNestedManyWithoutDiseaseInput
@@ -350,7 +367,8 @@ export type DiseaseUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  hiveVisit?: Prisma.HiveVisitUpdateOneRequiredWithoutDiseasesNestedInput
+  hive?: Prisma.HiveUpdateOneRequiredWithoutDiseasesNestedInput
+  hiveVisit?: Prisma.HiveVisitUpdateOneWithoutDiseasesNestedInput
   photos?: Prisma.DiseasePhotoUpdateManyWithoutDiseaseNestedInput
   treatments?: Prisma.TreatmentUpdateManyWithoutDiseaseNestedInput
 }
@@ -364,7 +382,8 @@ export type DiseaseUncheckedUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   diagnosisDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  hiveVisitId?: Prisma.StringFieldUpdateOperationsInput | string
+  hiveId?: Prisma.StringFieldUpdateOperationsInput | string
+  hiveVisitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photos?: Prisma.DiseasePhotoUncheckedUpdateManyWithoutDiseaseNestedInput
@@ -380,7 +399,8 @@ export type DiseaseCreateManyInput = {
   notes?: string | null
   diagnosisDate: Date | string
   isActive?: boolean
-  hiveVisitId: string
+  hiveId: string
+  hiveVisitId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -407,7 +427,8 @@ export type DiseaseUncheckedUpdateManyInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   diagnosisDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  hiveVisitId?: Prisma.StringFieldUpdateOperationsInput | string
+  hiveId?: Prisma.StringFieldUpdateOperationsInput | string
+  hiveVisitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -436,6 +457,7 @@ export type DiseaseCountOrderByAggregateInput = {
   notes?: Prisma.SortOrder
   diagnosisDate?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  hiveId?: Prisma.SortOrder
   hiveVisitId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -450,6 +472,7 @@ export type DiseaseMaxOrderByAggregateInput = {
   notes?: Prisma.SortOrder
   diagnosisDate?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  hiveId?: Prisma.SortOrder
   hiveVisitId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -464,6 +487,7 @@ export type DiseaseMinOrderByAggregateInput = {
   notes?: Prisma.SortOrder
   diagnosisDate?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  hiveId?: Prisma.SortOrder
   hiveVisitId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -472,6 +496,48 @@ export type DiseaseMinOrderByAggregateInput = {
 export type DiseaseScalarRelationFilter = {
   is?: Prisma.DiseaseWhereInput
   isNot?: Prisma.DiseaseWhereInput
+}
+
+export type DiseaseCreateNestedManyWithoutHiveInput = {
+  create?: Prisma.XOR<Prisma.DiseaseCreateWithoutHiveInput, Prisma.DiseaseUncheckedCreateWithoutHiveInput> | Prisma.DiseaseCreateWithoutHiveInput[] | Prisma.DiseaseUncheckedCreateWithoutHiveInput[]
+  connectOrCreate?: Prisma.DiseaseCreateOrConnectWithoutHiveInput | Prisma.DiseaseCreateOrConnectWithoutHiveInput[]
+  createMany?: Prisma.DiseaseCreateManyHiveInputEnvelope
+  connect?: Prisma.DiseaseWhereUniqueInput | Prisma.DiseaseWhereUniqueInput[]
+}
+
+export type DiseaseUncheckedCreateNestedManyWithoutHiveInput = {
+  create?: Prisma.XOR<Prisma.DiseaseCreateWithoutHiveInput, Prisma.DiseaseUncheckedCreateWithoutHiveInput> | Prisma.DiseaseCreateWithoutHiveInput[] | Prisma.DiseaseUncheckedCreateWithoutHiveInput[]
+  connectOrCreate?: Prisma.DiseaseCreateOrConnectWithoutHiveInput | Prisma.DiseaseCreateOrConnectWithoutHiveInput[]
+  createMany?: Prisma.DiseaseCreateManyHiveInputEnvelope
+  connect?: Prisma.DiseaseWhereUniqueInput | Prisma.DiseaseWhereUniqueInput[]
+}
+
+export type DiseaseUpdateManyWithoutHiveNestedInput = {
+  create?: Prisma.XOR<Prisma.DiseaseCreateWithoutHiveInput, Prisma.DiseaseUncheckedCreateWithoutHiveInput> | Prisma.DiseaseCreateWithoutHiveInput[] | Prisma.DiseaseUncheckedCreateWithoutHiveInput[]
+  connectOrCreate?: Prisma.DiseaseCreateOrConnectWithoutHiveInput | Prisma.DiseaseCreateOrConnectWithoutHiveInput[]
+  upsert?: Prisma.DiseaseUpsertWithWhereUniqueWithoutHiveInput | Prisma.DiseaseUpsertWithWhereUniqueWithoutHiveInput[]
+  createMany?: Prisma.DiseaseCreateManyHiveInputEnvelope
+  set?: Prisma.DiseaseWhereUniqueInput | Prisma.DiseaseWhereUniqueInput[]
+  disconnect?: Prisma.DiseaseWhereUniqueInput | Prisma.DiseaseWhereUniqueInput[]
+  delete?: Prisma.DiseaseWhereUniqueInput | Prisma.DiseaseWhereUniqueInput[]
+  connect?: Prisma.DiseaseWhereUniqueInput | Prisma.DiseaseWhereUniqueInput[]
+  update?: Prisma.DiseaseUpdateWithWhereUniqueWithoutHiveInput | Prisma.DiseaseUpdateWithWhereUniqueWithoutHiveInput[]
+  updateMany?: Prisma.DiseaseUpdateManyWithWhereWithoutHiveInput | Prisma.DiseaseUpdateManyWithWhereWithoutHiveInput[]
+  deleteMany?: Prisma.DiseaseScalarWhereInput | Prisma.DiseaseScalarWhereInput[]
+}
+
+export type DiseaseUncheckedUpdateManyWithoutHiveNestedInput = {
+  create?: Prisma.XOR<Prisma.DiseaseCreateWithoutHiveInput, Prisma.DiseaseUncheckedCreateWithoutHiveInput> | Prisma.DiseaseCreateWithoutHiveInput[] | Prisma.DiseaseUncheckedCreateWithoutHiveInput[]
+  connectOrCreate?: Prisma.DiseaseCreateOrConnectWithoutHiveInput | Prisma.DiseaseCreateOrConnectWithoutHiveInput[]
+  upsert?: Prisma.DiseaseUpsertWithWhereUniqueWithoutHiveInput | Prisma.DiseaseUpsertWithWhereUniqueWithoutHiveInput[]
+  createMany?: Prisma.DiseaseCreateManyHiveInputEnvelope
+  set?: Prisma.DiseaseWhereUniqueInput | Prisma.DiseaseWhereUniqueInput[]
+  disconnect?: Prisma.DiseaseWhereUniqueInput | Prisma.DiseaseWhereUniqueInput[]
+  delete?: Prisma.DiseaseWhereUniqueInput | Prisma.DiseaseWhereUniqueInput[]
+  connect?: Prisma.DiseaseWhereUniqueInput | Prisma.DiseaseWhereUniqueInput[]
+  update?: Prisma.DiseaseUpdateWithWhereUniqueWithoutHiveInput | Prisma.DiseaseUpdateWithWhereUniqueWithoutHiveInput[]
+  updateMany?: Prisma.DiseaseUpdateManyWithWhereWithoutHiveInput | Prisma.DiseaseUpdateManyWithWhereWithoutHiveInput[]
+  deleteMany?: Prisma.DiseaseScalarWhereInput | Prisma.DiseaseScalarWhereInput[]
 }
 
 export type DiseaseCreateNestedManyWithoutHiveVisitInput = {
@@ -552,6 +618,82 @@ export type DiseaseUpdateOneRequiredWithoutTreatmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DiseaseUpdateToOneWithWhereWithoutTreatmentsInput, Prisma.DiseaseUpdateWithoutTreatmentsInput>, Prisma.DiseaseUncheckedUpdateWithoutTreatmentsInput>
 }
 
+export type DiseaseCreateWithoutHiveInput = {
+  id?: string
+  diseaseType: $Enums.DiseaseType
+  customDisease?: string | null
+  severity: $Enums.DiseaseSeverity
+  symptoms?: string | null
+  notes?: string | null
+  diagnosisDate: Date | string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  hiveVisit?: Prisma.HiveVisitCreateNestedOneWithoutDiseasesInput
+  photos?: Prisma.DiseasePhotoCreateNestedManyWithoutDiseaseInput
+  treatments?: Prisma.TreatmentCreateNestedManyWithoutDiseaseInput
+}
+
+export type DiseaseUncheckedCreateWithoutHiveInput = {
+  id?: string
+  diseaseType: $Enums.DiseaseType
+  customDisease?: string | null
+  severity: $Enums.DiseaseSeverity
+  symptoms?: string | null
+  notes?: string | null
+  diagnosisDate: Date | string
+  isActive?: boolean
+  hiveVisitId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  photos?: Prisma.DiseasePhotoUncheckedCreateNestedManyWithoutDiseaseInput
+  treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDiseaseInput
+}
+
+export type DiseaseCreateOrConnectWithoutHiveInput = {
+  where: Prisma.DiseaseWhereUniqueInput
+  create: Prisma.XOR<Prisma.DiseaseCreateWithoutHiveInput, Prisma.DiseaseUncheckedCreateWithoutHiveInput>
+}
+
+export type DiseaseCreateManyHiveInputEnvelope = {
+  data: Prisma.DiseaseCreateManyHiveInput | Prisma.DiseaseCreateManyHiveInput[]
+  skipDuplicates?: boolean
+}
+
+export type DiseaseUpsertWithWhereUniqueWithoutHiveInput = {
+  where: Prisma.DiseaseWhereUniqueInput
+  update: Prisma.XOR<Prisma.DiseaseUpdateWithoutHiveInput, Prisma.DiseaseUncheckedUpdateWithoutHiveInput>
+  create: Prisma.XOR<Prisma.DiseaseCreateWithoutHiveInput, Prisma.DiseaseUncheckedCreateWithoutHiveInput>
+}
+
+export type DiseaseUpdateWithWhereUniqueWithoutHiveInput = {
+  where: Prisma.DiseaseWhereUniqueInput
+  data: Prisma.XOR<Prisma.DiseaseUpdateWithoutHiveInput, Prisma.DiseaseUncheckedUpdateWithoutHiveInput>
+}
+
+export type DiseaseUpdateManyWithWhereWithoutHiveInput = {
+  where: Prisma.DiseaseScalarWhereInput
+  data: Prisma.XOR<Prisma.DiseaseUpdateManyMutationInput, Prisma.DiseaseUncheckedUpdateManyWithoutHiveInput>
+}
+
+export type DiseaseScalarWhereInput = {
+  AND?: Prisma.DiseaseScalarWhereInput | Prisma.DiseaseScalarWhereInput[]
+  OR?: Prisma.DiseaseScalarWhereInput[]
+  NOT?: Prisma.DiseaseScalarWhereInput | Prisma.DiseaseScalarWhereInput[]
+  id?: Prisma.StringFilter<"Disease"> | string
+  diseaseType?: Prisma.EnumDiseaseTypeFilter<"Disease"> | $Enums.DiseaseType
+  customDisease?: Prisma.StringNullableFilter<"Disease"> | string | null
+  severity?: Prisma.EnumDiseaseSeverityFilter<"Disease"> | $Enums.DiseaseSeverity
+  symptoms?: Prisma.StringNullableFilter<"Disease"> | string | null
+  notes?: Prisma.StringNullableFilter<"Disease"> | string | null
+  diagnosisDate?: Prisma.DateTimeFilter<"Disease"> | Date | string
+  isActive?: Prisma.BoolFilter<"Disease"> | boolean
+  hiveId?: Prisma.StringFilter<"Disease"> | string
+  hiveVisitId?: Prisma.StringNullableFilter<"Disease"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Disease"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Disease"> | Date | string
+}
+
 export type DiseaseCreateWithoutHiveVisitInput = {
   id?: string
   diseaseType: $Enums.DiseaseType
@@ -563,6 +705,7 @@ export type DiseaseCreateWithoutHiveVisitInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  hive: Prisma.HiveCreateNestedOneWithoutDiseasesInput
   photos?: Prisma.DiseasePhotoCreateNestedManyWithoutDiseaseInput
   treatments?: Prisma.TreatmentCreateNestedManyWithoutDiseaseInput
 }
@@ -576,6 +719,7 @@ export type DiseaseUncheckedCreateWithoutHiveVisitInput = {
   notes?: string | null
   diagnosisDate: Date | string
   isActive?: boolean
+  hiveId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   photos?: Prisma.DiseasePhotoUncheckedCreateNestedManyWithoutDiseaseInput
@@ -608,23 +752,6 @@ export type DiseaseUpdateManyWithWhereWithoutHiveVisitInput = {
   data: Prisma.XOR<Prisma.DiseaseUpdateManyMutationInput, Prisma.DiseaseUncheckedUpdateManyWithoutHiveVisitInput>
 }
 
-export type DiseaseScalarWhereInput = {
-  AND?: Prisma.DiseaseScalarWhereInput | Prisma.DiseaseScalarWhereInput[]
-  OR?: Prisma.DiseaseScalarWhereInput[]
-  NOT?: Prisma.DiseaseScalarWhereInput | Prisma.DiseaseScalarWhereInput[]
-  id?: Prisma.StringFilter<"Disease"> | string
-  diseaseType?: Prisma.EnumDiseaseTypeFilter<"Disease"> | $Enums.DiseaseType
-  customDisease?: Prisma.StringNullableFilter<"Disease"> | string | null
-  severity?: Prisma.EnumDiseaseSeverityFilter<"Disease"> | $Enums.DiseaseSeverity
-  symptoms?: Prisma.StringNullableFilter<"Disease"> | string | null
-  notes?: Prisma.StringNullableFilter<"Disease"> | string | null
-  diagnosisDate?: Prisma.DateTimeFilter<"Disease"> | Date | string
-  isActive?: Prisma.BoolFilter<"Disease"> | boolean
-  hiveVisitId?: Prisma.StringFilter<"Disease"> | string
-  createdAt?: Prisma.DateTimeFilter<"Disease"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Disease"> | Date | string
-}
-
 export type DiseaseCreateWithoutPhotosInput = {
   id?: string
   diseaseType: $Enums.DiseaseType
@@ -636,7 +763,8 @@ export type DiseaseCreateWithoutPhotosInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  hiveVisit: Prisma.HiveVisitCreateNestedOneWithoutDiseasesInput
+  hive: Prisma.HiveCreateNestedOneWithoutDiseasesInput
+  hiveVisit?: Prisma.HiveVisitCreateNestedOneWithoutDiseasesInput
   treatments?: Prisma.TreatmentCreateNestedManyWithoutDiseaseInput
 }
 
@@ -649,7 +777,8 @@ export type DiseaseUncheckedCreateWithoutPhotosInput = {
   notes?: string | null
   diagnosisDate: Date | string
   isActive?: boolean
-  hiveVisitId: string
+  hiveId: string
+  hiveVisitId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDiseaseInput
@@ -682,7 +811,8 @@ export type DiseaseUpdateWithoutPhotosInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  hiveVisit?: Prisma.HiveVisitUpdateOneRequiredWithoutDiseasesNestedInput
+  hive?: Prisma.HiveUpdateOneRequiredWithoutDiseasesNestedInput
+  hiveVisit?: Prisma.HiveVisitUpdateOneWithoutDiseasesNestedInput
   treatments?: Prisma.TreatmentUpdateManyWithoutDiseaseNestedInput
 }
 
@@ -695,7 +825,8 @@ export type DiseaseUncheckedUpdateWithoutPhotosInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   diagnosisDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  hiveVisitId?: Prisma.StringFieldUpdateOperationsInput | string
+  hiveId?: Prisma.StringFieldUpdateOperationsInput | string
+  hiveVisitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDiseaseNestedInput
@@ -712,7 +843,8 @@ export type DiseaseCreateWithoutTreatmentsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  hiveVisit: Prisma.HiveVisitCreateNestedOneWithoutDiseasesInput
+  hive: Prisma.HiveCreateNestedOneWithoutDiseasesInput
+  hiveVisit?: Prisma.HiveVisitCreateNestedOneWithoutDiseasesInput
   photos?: Prisma.DiseasePhotoCreateNestedManyWithoutDiseaseInput
 }
 
@@ -725,7 +857,8 @@ export type DiseaseUncheckedCreateWithoutTreatmentsInput = {
   notes?: string | null
   diagnosisDate: Date | string
   isActive?: boolean
-  hiveVisitId: string
+  hiveId: string
+  hiveVisitId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   photos?: Prisma.DiseasePhotoUncheckedCreateNestedManyWithoutDiseaseInput
@@ -758,7 +891,8 @@ export type DiseaseUpdateWithoutTreatmentsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  hiveVisit?: Prisma.HiveVisitUpdateOneRequiredWithoutDiseasesNestedInput
+  hive?: Prisma.HiveUpdateOneRequiredWithoutDiseasesNestedInput
+  hiveVisit?: Prisma.HiveVisitUpdateOneWithoutDiseasesNestedInput
   photos?: Prisma.DiseasePhotoUpdateManyWithoutDiseaseNestedInput
 }
 
@@ -771,10 +905,71 @@ export type DiseaseUncheckedUpdateWithoutTreatmentsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   diagnosisDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  hiveVisitId?: Prisma.StringFieldUpdateOperationsInput | string
+  hiveId?: Prisma.StringFieldUpdateOperationsInput | string
+  hiveVisitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photos?: Prisma.DiseasePhotoUncheckedUpdateManyWithoutDiseaseNestedInput
+}
+
+export type DiseaseCreateManyHiveInput = {
+  id?: string
+  diseaseType: $Enums.DiseaseType
+  customDisease?: string | null
+  severity: $Enums.DiseaseSeverity
+  symptoms?: string | null
+  notes?: string | null
+  diagnosisDate: Date | string
+  isActive?: boolean
+  hiveVisitId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type DiseaseUpdateWithoutHiveInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  diseaseType?: Prisma.EnumDiseaseTypeFieldUpdateOperationsInput | $Enums.DiseaseType
+  customDisease?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  severity?: Prisma.EnumDiseaseSeverityFieldUpdateOperationsInput | $Enums.DiseaseSeverity
+  symptoms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  diagnosisDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hiveVisit?: Prisma.HiveVisitUpdateOneWithoutDiseasesNestedInput
+  photos?: Prisma.DiseasePhotoUpdateManyWithoutDiseaseNestedInput
+  treatments?: Prisma.TreatmentUpdateManyWithoutDiseaseNestedInput
+}
+
+export type DiseaseUncheckedUpdateWithoutHiveInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  diseaseType?: Prisma.EnumDiseaseTypeFieldUpdateOperationsInput | $Enums.DiseaseType
+  customDisease?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  severity?: Prisma.EnumDiseaseSeverityFieldUpdateOperationsInput | $Enums.DiseaseSeverity
+  symptoms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  diagnosisDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  hiveVisitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  photos?: Prisma.DiseasePhotoUncheckedUpdateManyWithoutDiseaseNestedInput
+  treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDiseaseNestedInput
+}
+
+export type DiseaseUncheckedUpdateManyWithoutHiveInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  diseaseType?: Prisma.EnumDiseaseTypeFieldUpdateOperationsInput | $Enums.DiseaseType
+  customDisease?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  severity?: Prisma.EnumDiseaseSeverityFieldUpdateOperationsInput | $Enums.DiseaseSeverity
+  symptoms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  diagnosisDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  hiveVisitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DiseaseCreateManyHiveVisitInput = {
@@ -786,6 +981,7 @@ export type DiseaseCreateManyHiveVisitInput = {
   notes?: string | null
   diagnosisDate: Date | string
   isActive?: boolean
+  hiveId: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -801,6 +997,7 @@ export type DiseaseUpdateWithoutHiveVisitInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hive?: Prisma.HiveUpdateOneRequiredWithoutDiseasesNestedInput
   photos?: Prisma.DiseasePhotoUpdateManyWithoutDiseaseNestedInput
   treatments?: Prisma.TreatmentUpdateManyWithoutDiseaseNestedInput
 }
@@ -814,6 +1011,7 @@ export type DiseaseUncheckedUpdateWithoutHiveVisitInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   diagnosisDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  hiveId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photos?: Prisma.DiseasePhotoUncheckedUpdateManyWithoutDiseaseNestedInput
@@ -829,6 +1027,7 @@ export type DiseaseUncheckedUpdateManyWithoutHiveVisitInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   diagnosisDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  hiveId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -882,10 +1081,12 @@ export type DiseaseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   notes?: boolean
   diagnosisDate?: boolean
   isActive?: boolean
+  hiveId?: boolean
   hiveVisitId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  hiveVisit?: boolean | Prisma.HiveVisitDefaultArgs<ExtArgs>
+  hive?: boolean | Prisma.HiveDefaultArgs<ExtArgs>
+  hiveVisit?: boolean | Prisma.Disease$hiveVisitArgs<ExtArgs>
   photos?: boolean | Prisma.Disease$photosArgs<ExtArgs>
   treatments?: boolean | Prisma.Disease$treatmentsArgs<ExtArgs>
   _count?: boolean | Prisma.DiseaseCountOutputTypeDefaultArgs<ExtArgs>
@@ -900,10 +1101,12 @@ export type DiseaseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   notes?: boolean
   diagnosisDate?: boolean
   isActive?: boolean
+  hiveId?: boolean
   hiveVisitId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  hiveVisit?: boolean | Prisma.HiveVisitDefaultArgs<ExtArgs>
+  hive?: boolean | Prisma.HiveDefaultArgs<ExtArgs>
+  hiveVisit?: boolean | Prisma.Disease$hiveVisitArgs<ExtArgs>
 }, ExtArgs["result"]["disease"]>
 
 export type DiseaseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -915,10 +1118,12 @@ export type DiseaseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   notes?: boolean
   diagnosisDate?: boolean
   isActive?: boolean
+  hiveId?: boolean
   hiveVisitId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  hiveVisit?: boolean | Prisma.HiveVisitDefaultArgs<ExtArgs>
+  hive?: boolean | Prisma.HiveDefaultArgs<ExtArgs>
+  hiveVisit?: boolean | Prisma.Disease$hiveVisitArgs<ExtArgs>
 }, ExtArgs["result"]["disease"]>
 
 export type DiseaseSelectScalar = {
@@ -930,29 +1135,34 @@ export type DiseaseSelectScalar = {
   notes?: boolean
   diagnosisDate?: boolean
   isActive?: boolean
+  hiveId?: boolean
   hiveVisitId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type DiseaseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "diseaseType" | "customDisease" | "severity" | "symptoms" | "notes" | "diagnosisDate" | "isActive" | "hiveVisitId" | "createdAt" | "updatedAt", ExtArgs["result"]["disease"]>
+export type DiseaseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "diseaseType" | "customDisease" | "severity" | "symptoms" | "notes" | "diagnosisDate" | "isActive" | "hiveId" | "hiveVisitId" | "createdAt" | "updatedAt", ExtArgs["result"]["disease"]>
 export type DiseaseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  hiveVisit?: boolean | Prisma.HiveVisitDefaultArgs<ExtArgs>
+  hive?: boolean | Prisma.HiveDefaultArgs<ExtArgs>
+  hiveVisit?: boolean | Prisma.Disease$hiveVisitArgs<ExtArgs>
   photos?: boolean | Prisma.Disease$photosArgs<ExtArgs>
   treatments?: boolean | Prisma.Disease$treatmentsArgs<ExtArgs>
   _count?: boolean | Prisma.DiseaseCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DiseaseIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  hiveVisit?: boolean | Prisma.HiveVisitDefaultArgs<ExtArgs>
+  hive?: boolean | Prisma.HiveDefaultArgs<ExtArgs>
+  hiveVisit?: boolean | Prisma.Disease$hiveVisitArgs<ExtArgs>
 }
 export type DiseaseIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  hiveVisit?: boolean | Prisma.HiveVisitDefaultArgs<ExtArgs>
+  hive?: boolean | Prisma.HiveDefaultArgs<ExtArgs>
+  hiveVisit?: boolean | Prisma.Disease$hiveVisitArgs<ExtArgs>
 }
 
 export type $DiseasePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Disease"
   objects: {
-    hiveVisit: Prisma.$HiveVisitPayload<ExtArgs>
+    hive: Prisma.$HivePayload<ExtArgs>
+    hiveVisit: Prisma.$HiveVisitPayload<ExtArgs> | null
     photos: Prisma.$DiseasePhotoPayload<ExtArgs>[]
     treatments: Prisma.$TreatmentPayload<ExtArgs>[]
   }
@@ -965,7 +1175,8 @@ export type $DiseasePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     notes: string | null
     diagnosisDate: Date
     isActive: boolean
-    hiveVisitId: string
+    hiveId: string
+    hiveVisitId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["disease"]>
@@ -1362,7 +1573,8 @@ readonly fields: DiseaseFieldRefs;
  */
 export interface Prisma__DiseaseClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  hiveVisit<T extends Prisma.HiveVisitDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HiveVisitDefaultArgs<ExtArgs>>): Prisma.Prisma__HiveVisitClient<runtime.Types.Result.GetResult<Prisma.$HiveVisitPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  hive<T extends Prisma.HiveDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HiveDefaultArgs<ExtArgs>>): Prisma.Prisma__HiveClient<runtime.Types.Result.GetResult<Prisma.$HivePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  hiveVisit<T extends Prisma.Disease$hiveVisitArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Disease$hiveVisitArgs<ExtArgs>>): Prisma.Prisma__HiveVisitClient<runtime.Types.Result.GetResult<Prisma.$HiveVisitPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   photos<T extends Prisma.Disease$photosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Disease$photosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DiseasePhotoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   treatments<T extends Prisma.Disease$treatmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Disease$treatmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TreatmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1402,6 +1614,7 @@ export interface DiseaseFieldRefs {
   readonly notes: Prisma.FieldRef<"Disease", 'String'>
   readonly diagnosisDate: Prisma.FieldRef<"Disease", 'DateTime'>
   readonly isActive: Prisma.FieldRef<"Disease", 'Boolean'>
+  readonly hiveId: Prisma.FieldRef<"Disease", 'String'>
   readonly hiveVisitId: Prisma.FieldRef<"Disease", 'String'>
   readonly createdAt: Prisma.FieldRef<"Disease", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Disease", 'DateTime'>
@@ -1803,6 +2016,25 @@ export type DiseaseDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Diseases to delete.
    */
   limit?: number
+}
+
+/**
+ * Disease.hiveVisit
+ */
+export type Disease$hiveVisitArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the HiveVisit
+   */
+  select?: Prisma.HiveVisitSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the HiveVisit
+   */
+  omit?: Prisma.HiveVisitOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HiveVisitInclude<ExtArgs> | null
+  where?: Prisma.HiveVisitWhereInput
 }
 
 /**
