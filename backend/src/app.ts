@@ -14,6 +14,8 @@ import diseaseRoutes from "./modules/disease/disease.routes.js";
 import feedingRoutes from "./modules/feeding/feeding-routes.js";
 import diseasePhotoRoutes from "./modules/disease-photo/disease-photo.routes.js";
 import treatmentRoutes from "./modules/treatment/treatment.routes.js";
+import honeyHarvestRoutes from "./modules/honey-harvest/honey-harvest.routes.js";
+
 
 const app = express();
 
@@ -40,6 +42,8 @@ app.use("/api", diseaseRoutes);
 app.use("/api", feedingRoutes);
 app.use("/api", diseasePhotoRoutes);
 app.use("/api", treatmentRoutes);
+app.use("/api", honeyHarvestRoutes);
+
 
 app.use((req, res) => {
   return res.status(404).json({
