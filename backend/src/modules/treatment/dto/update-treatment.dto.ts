@@ -44,11 +44,12 @@ export const updateTreatmentSchema = z
       .max(1000, "Notes must be at most 1000 characters")
       .optional(),
   })
+  .strict()
   .superRefine((data, ctx) => {
     if (Object.keys(data).length === 0) {
       ctx.addIssue({
         code: "custom",
-        path: ["root"],
+        path: [],
         message: "At least one field must be provided",
       });
     }

@@ -1,14 +1,28 @@
-import  prisma from "../../lib/prisma.js";
+
+import prisma from "../../lib/prisma.js";
+
 import { Prisma } from "../../generated/prisma/client.js";
 
 export const treatmentRepository = {
-  create(data: Prisma.TreatmentUncheckedCreateInput) {
+
+  // =====================================================
+  // CREATE TREATMENT
+  // =====================================================
+
+  async create(
+    data: Prisma.TreatmentUncheckedCreateInput
+  ) {
     return prisma.treatment.create({
       data,
     });
   },
 
-  findAllByDiseaseId(diseaseId: string) {
+  // =====================================================
+  // GET TREATMENTS
+  // =====================================================
+
+  // Get all Treatments of a Disease
+  async findAllByDiseaseId(diseaseId: string) {
     return prisma.treatment.findMany({
       where: {
         diseaseId,
@@ -19,7 +33,12 @@ export const treatmentRepository = {
     });
   },
 
-  findById(id: string) {
+  // =====================================================
+  // FIND TREATMENT
+  // =====================================================
+
+  // Get one Treatment by ID
+  async findById(id: string) {
     return prisma.treatment.findUnique({
       where: {
         id,
@@ -27,7 +46,14 @@ export const treatmentRepository = {
     });
   },
 
-  update(id: string, data: Prisma.TreatmentUpdateInput) {
+  // =====================================================
+  // UPDATE TREATMENT
+  // =====================================================
+
+  async update(
+    id: string,
+    data: Prisma.TreatmentUpdateInput
+  ) {
     return prisma.treatment.update({
       where: {
         id,
@@ -36,7 +62,11 @@ export const treatmentRepository = {
     });
   },
 
-  delete(id: string) {
+  // =====================================================
+  // DELETE TREATMENT
+  // =====================================================
+
+  async delete(id: string) {
     return prisma.treatment.delete({
       where: {
         id,
