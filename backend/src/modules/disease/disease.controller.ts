@@ -1,3 +1,4 @@
+
 import type {
   Request,
   Response,
@@ -7,8 +8,38 @@ import type {
 import { diseaseService } from "./disease.service.js";
 
 export const diseaseController = {
-  // Create Disease
+
+  // =====================================================
+  // CREATE DISEASE
+  // =====================================================
+
+  // Create Disease independently for a Hive
   async createDisease(
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ) {
+    try {
+      const userId = req.user!.userId;
+      const hiveId = req.params.hiveId as string;
+
+      const disease = await diseaseService.createDisease(
+        hiveId,
+        userId,
+        req.body
+      );
+
+      return res.status(201).json({
+        message: "Disease created successfully",
+        disease,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+
+  // Create Disease through a Hive Visit
+  async createDiseaseForVisit(
     req: Request,
     res: Response,
     next: NextFunction
@@ -17,7 +48,7 @@ export const diseaseController = {
       const userId = req.user!.userId;
       const hiveVisitId = req.params.hiveVisitId as string;
 
-      const disease = await diseaseService.createDisease(
+      const disease = await diseaseService.createDiseaseForVisit(
         hiveVisitId,
         userId,
         req.body
@@ -32,8 +63,36 @@ export const diseaseController = {
     }
   },
 
+  // =====================================================
+  // GET DISEASES
+  // =====================================================
+
+  // Get all Diseases of a Hive
+  async getMyDiseasesByHiveId(
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ) {
+    try {
+      const userId = req.user!.userId;
+      const hiveId = req.params.hiveId as string;
+
+      const diseases =
+        await diseaseService.getMyDiseasesByHiveId(
+          hiveId,
+          userId
+        );
+
+      return res.status(200).json({
+        diseases,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+
   // Get all Diseases of a Hive Visit
-  async getMyDiseases(
+  async getMyDiseasesByHiveVisitId(
     req: Request,
     res: Response,
     next: NextFunction
@@ -42,18 +101,24 @@ export const diseaseController = {
       const userId = req.user!.userId;
       const hiveVisitId = req.params.hiveVisitId as string;
 
-      const diseases = await diseaseService.getMyDiseases(
-        hiveVisitId,
-        userId
-      );
+      const diseases =
+        await diseaseService.getMyDiseasesByHiveVisitId(
+          hiveVisitId,
+          userId
+        );
 
-      return res.status(200).json({ diseases });
+      return res.status(200).json({
+        diseases,
+      });
     } catch (error) {
       next(error);
     }
   },
 
-  // Get one Disease
+  // =====================================================
+  // GET ONE DISEASE
+  // =====================================================
+
   async getDisease(
     req: Request,
     res: Response,
@@ -68,13 +133,18 @@ export const diseaseController = {
         userId
       );
 
-      return res.status(200).json({ disease });
+      return res.status(200).json({
+        disease,
+      });
     } catch (error) {
       next(error);
     }
   },
 
-  // Update Disease
+  // =====================================================
+  // UPDATE DISEASE
+  // =====================================================
+
   async updateDisease(
     req: Request,
     res: Response,
@@ -99,7 +169,10 @@ export const diseaseController = {
     }
   },
 
-  // Delete Disease
+  // =====================================================
+  // DELETE DISEASE
+  // =====================================================
+
   async deleteDisease(
     req: Request,
     res: Response,

@@ -1,25 +1,56 @@
 
 import prisma from "../../lib/prisma.js";
+
 import { Prisma } from "../../generated/prisma/client.js";
 import type { DiseaseType } from "../../generated/prisma/client.js";
 
 export const diseaseRepository = {
-  // Create Disease
-  async create(data: Prisma.DiseaseUncheckedCreateInput) {
+
+  // =====================================================
+  // CREATE DISEASE
+  // =====================================================
+
+  async create(
+    data: Prisma.DiseaseUncheckedCreateInput
+  ) {
     return prisma.disease.create({
       data,
     });
   },
 
-  // Get all Diseases of a Hive Visit
-  async findAllByHiveVisitId(hiveVisitId: string) {
+  // =====================================================
+  // GET DISEASES
+  // =====================================================
+
+  // Get all Diseases of a Hive
+  async findAllByHiveId(hiveId: string) {
     return prisma.disease.findMany({
-      where: { hiveVisitId },
+      where: {
+        hiveId,
+      },
       orderBy: {
-        createdAt: "desc",
+        diagnosisDate: "desc",
       },
     });
   },
+
+  // Get all Diseases of a Hive Visit
+  async findAllByHiveVisitId(
+    hiveVisitId: string
+  ) {
+    return prisma.disease.findMany({
+      where: {
+        hiveVisitId,
+      },
+      orderBy: {
+        diagnosisDate: "desc",
+      },
+    });
+  },
+
+  // =====================================================
+  // FIND DISEASE
+  // =====================================================
 
   // Find Disease by Type and Hive Visit
   async findByTypeAndHiveVisitId(
@@ -36,28 +67,40 @@ export const diseaseRepository = {
     });
   },
 
-  // Get one Disease
+  // Get one Disease by ID
   async findById(id: string) {
     return prisma.disease.findUnique({
-      where: { id },
+      where: {
+        id,
+      },
     });
   },
 
-  // Update Disease
+  // =====================================================
+  // UPDATE DISEASE
+  // =====================================================
+
   async update(
     id: string,
     data: Prisma.DiseaseUpdateInput
   ) {
     return prisma.disease.update({
-      where: { id },
+      where: {
+        id,
+      },
       data,
     });
   },
 
-  // Delete Disease
+  // =====================================================
+  // DELETE DISEASE
+  // =====================================================
+
   async delete(id: string) {
     return prisma.disease.delete({
-      where: { id },
+      where: {
+        id,
+      },
     });
   },
 };

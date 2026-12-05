@@ -1,4 +1,3 @@
-
 import { Router } from "express";
 
 import { feedingController } from "./feeding-controller.js";
@@ -10,19 +9,34 @@ import { updateFeedingSchema } from "./dto/update-feeding.dto.js";
 
 const router = Router();
 
-// Create Feeding
+// Create Feeding directly for a Hive
+router.post(
+  "/hives/:hiveId/feedings",
+  authMiddleware,
+  validate(createFeedingSchema),
+  feedingController.createFeedingForHive
+);
+
+// Get all Feedings of a Hive
+router.get(
+  "/hives/:hiveId/feedings",
+  authMiddleware,
+  feedingController.getMyFeedingsByHiveId
+);
+
+// Create Feeding for a Hive Visit
 router.post(
   "/hive-visits/:hiveVisitId/feedings",
   authMiddleware,
   validate(createFeedingSchema),
-  feedingController.createFeeding
+  feedingController.createFeedingForVisit
 );
 
 // Get all Feedings of a Hive Visit
 router.get(
   "/hive-visits/:hiveVisitId/feedings",
   authMiddleware,
-  feedingController.getMyFeedings
+  feedingController.getMyFeedingsByHiveVisitId
 );
 
 // Get one Feeding

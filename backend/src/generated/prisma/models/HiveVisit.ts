@@ -579,9 +579,9 @@ export type HiveVisitMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type HiveVisitScalarRelationFilter = {
-  is?: Prisma.HiveVisitWhereInput
-  isNot?: Prisma.HiveVisitWhereInput
+export type HiveVisitNullableScalarRelationFilter = {
+  is?: Prisma.HiveVisitWhereInput | null
+  isNot?: Prisma.HiveVisitWhereInput | null
 }
 
 export type HiveVisitCreateNestedManyWithoutHiveInput = {
@@ -640,10 +640,12 @@ export type HiveVisitCreateNestedOneWithoutFeedingsInput = {
   connect?: Prisma.HiveVisitWhereUniqueInput
 }
 
-export type HiveVisitUpdateOneRequiredWithoutFeedingsNestedInput = {
+export type HiveVisitUpdateOneWithoutFeedingsNestedInput = {
   create?: Prisma.XOR<Prisma.HiveVisitCreateWithoutFeedingsInput, Prisma.HiveVisitUncheckedCreateWithoutFeedingsInput>
   connectOrCreate?: Prisma.HiveVisitCreateOrConnectWithoutFeedingsInput
   upsert?: Prisma.HiveVisitUpsertWithoutFeedingsInput
+  disconnect?: Prisma.HiveVisitWhereInput | boolean
+  delete?: Prisma.HiveVisitWhereInput | boolean
   connect?: Prisma.HiveVisitWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.HiveVisitUpdateToOneWithWhereWithoutFeedingsInput, Prisma.HiveVisitUpdateWithoutFeedingsInput>, Prisma.HiveVisitUncheckedUpdateWithoutFeedingsInput>
 }
@@ -654,10 +656,12 @@ export type HiveVisitCreateNestedOneWithoutDiseasesInput = {
   connect?: Prisma.HiveVisitWhereUniqueInput
 }
 
-export type HiveVisitUpdateOneRequiredWithoutDiseasesNestedInput = {
+export type HiveVisitUpdateOneWithoutDiseasesNestedInput = {
   create?: Prisma.XOR<Prisma.HiveVisitCreateWithoutDiseasesInput, Prisma.HiveVisitUncheckedCreateWithoutDiseasesInput>
   connectOrCreate?: Prisma.HiveVisitCreateOrConnectWithoutDiseasesInput
   upsert?: Prisma.HiveVisitUpsertWithoutDiseasesInput
+  disconnect?: Prisma.HiveVisitWhereInput | boolean
+  delete?: Prisma.HiveVisitWhereInput | boolean
   connect?: Prisma.HiveVisitWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.HiveVisitUpdateToOneWithWhereWithoutDiseasesInput, Prisma.HiveVisitUpdateWithoutDiseasesInput>, Prisma.HiveVisitUncheckedUpdateWithoutDiseasesInput>
 }

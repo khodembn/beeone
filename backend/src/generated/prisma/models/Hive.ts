@@ -218,6 +218,8 @@ export type HiveWhereInput = {
   frames?: Prisma.HiveFrameListRelationFilter
   queens?: Prisma.QueenListRelationFilter
   visits?: Prisma.HiveVisitListRelationFilter
+  feedings?: Prisma.FeedingListRelationFilter
+  diseases?: Prisma.DiseaseListRelationFilter
   harvests?: Prisma.HoneyHarvestListRelationFilter
 }
 
@@ -235,6 +237,8 @@ export type HiveOrderByWithRelationInput = {
   frames?: Prisma.HiveFrameOrderByRelationAggregateInput
   queens?: Prisma.QueenOrderByRelationAggregateInput
   visits?: Prisma.HiveVisitOrderByRelationAggregateInput
+  feedings?: Prisma.FeedingOrderByRelationAggregateInput
+  diseases?: Prisma.DiseaseOrderByRelationAggregateInput
   harvests?: Prisma.HoneyHarvestOrderByRelationAggregateInput
 }
 
@@ -256,6 +260,8 @@ export type HiveWhereUniqueInput = Prisma.AtLeast<{
   frames?: Prisma.HiveFrameListRelationFilter
   queens?: Prisma.QueenListRelationFilter
   visits?: Prisma.HiveVisitListRelationFilter
+  feedings?: Prisma.FeedingListRelationFilter
+  diseases?: Prisma.DiseaseListRelationFilter
   harvests?: Prisma.HoneyHarvestListRelationFilter
 }, "id" | "apiaryId_hiveNumber">
 
@@ -302,6 +308,8 @@ export type HiveCreateInput = {
   frames?: Prisma.HiveFrameCreateNestedManyWithoutHiveInput
   queens?: Prisma.QueenCreateNestedManyWithoutHiveInput
   visits?: Prisma.HiveVisitCreateNestedManyWithoutHiveInput
+  feedings?: Prisma.FeedingCreateNestedManyWithoutHiveInput
+  diseases?: Prisma.DiseaseCreateNestedManyWithoutHiveInput
   harvests?: Prisma.HoneyHarvestCreateNestedManyWithoutHiveInput
 }
 
@@ -318,6 +326,8 @@ export type HiveUncheckedCreateInput = {
   frames?: Prisma.HiveFrameUncheckedCreateNestedManyWithoutHiveInput
   queens?: Prisma.QueenUncheckedCreateNestedManyWithoutHiveInput
   visits?: Prisma.HiveVisitUncheckedCreateNestedManyWithoutHiveInput
+  feedings?: Prisma.FeedingUncheckedCreateNestedManyWithoutHiveInput
+  diseases?: Prisma.DiseaseUncheckedCreateNestedManyWithoutHiveInput
   harvests?: Prisma.HoneyHarvestUncheckedCreateNestedManyWithoutHiveInput
 }
 
@@ -334,6 +344,8 @@ export type HiveUpdateInput = {
   frames?: Prisma.HiveFrameUpdateManyWithoutHiveNestedInput
   queens?: Prisma.QueenUpdateManyWithoutHiveNestedInput
   visits?: Prisma.HiveVisitUpdateManyWithoutHiveNestedInput
+  feedings?: Prisma.FeedingUpdateManyWithoutHiveNestedInput
+  diseases?: Prisma.DiseaseUpdateManyWithoutHiveNestedInput
   harvests?: Prisma.HoneyHarvestUpdateManyWithoutHiveNestedInput
 }
 
@@ -350,6 +362,8 @@ export type HiveUncheckedUpdateInput = {
   frames?: Prisma.HiveFrameUncheckedUpdateManyWithoutHiveNestedInput
   queens?: Prisma.QueenUncheckedUpdateManyWithoutHiveNestedInput
   visits?: Prisma.HiveVisitUncheckedUpdateManyWithoutHiveNestedInput
+  feedings?: Prisma.FeedingUncheckedUpdateManyWithoutHiveNestedInput
+  diseases?: Prisma.DiseaseUncheckedUpdateManyWithoutHiveNestedInput
   harvests?: Prisma.HoneyHarvestUncheckedUpdateManyWithoutHiveNestedInput
 }
 
@@ -540,6 +554,34 @@ export type HiveUpdateOneRequiredWithoutVisitsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.HiveUpdateToOneWithWhereWithoutVisitsInput, Prisma.HiveUpdateWithoutVisitsInput>, Prisma.HiveUncheckedUpdateWithoutVisitsInput>
 }
 
+export type HiveCreateNestedOneWithoutFeedingsInput = {
+  create?: Prisma.XOR<Prisma.HiveCreateWithoutFeedingsInput, Prisma.HiveUncheckedCreateWithoutFeedingsInput>
+  connectOrCreate?: Prisma.HiveCreateOrConnectWithoutFeedingsInput
+  connect?: Prisma.HiveWhereUniqueInput
+}
+
+export type HiveUpdateOneRequiredWithoutFeedingsNestedInput = {
+  create?: Prisma.XOR<Prisma.HiveCreateWithoutFeedingsInput, Prisma.HiveUncheckedCreateWithoutFeedingsInput>
+  connectOrCreate?: Prisma.HiveCreateOrConnectWithoutFeedingsInput
+  upsert?: Prisma.HiveUpsertWithoutFeedingsInput
+  connect?: Prisma.HiveWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.HiveUpdateToOneWithWhereWithoutFeedingsInput, Prisma.HiveUpdateWithoutFeedingsInput>, Prisma.HiveUncheckedUpdateWithoutFeedingsInput>
+}
+
+export type HiveCreateNestedOneWithoutDiseasesInput = {
+  create?: Prisma.XOR<Prisma.HiveCreateWithoutDiseasesInput, Prisma.HiveUncheckedCreateWithoutDiseasesInput>
+  connectOrCreate?: Prisma.HiveCreateOrConnectWithoutDiseasesInput
+  connect?: Prisma.HiveWhereUniqueInput
+}
+
+export type HiveUpdateOneRequiredWithoutDiseasesNestedInput = {
+  create?: Prisma.XOR<Prisma.HiveCreateWithoutDiseasesInput, Prisma.HiveUncheckedCreateWithoutDiseasesInput>
+  connectOrCreate?: Prisma.HiveCreateOrConnectWithoutDiseasesInput
+  upsert?: Prisma.HiveUpsertWithoutDiseasesInput
+  connect?: Prisma.HiveWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.HiveUpdateToOneWithWhereWithoutDiseasesInput, Prisma.HiveUpdateWithoutDiseasesInput>, Prisma.HiveUncheckedUpdateWithoutDiseasesInput>
+}
+
 export type HiveCreateNestedOneWithoutHarvestsInput = {
   create?: Prisma.XOR<Prisma.HiveCreateWithoutHarvestsInput, Prisma.HiveUncheckedCreateWithoutHarvestsInput>
   connectOrCreate?: Prisma.HiveCreateOrConnectWithoutHarvestsInput
@@ -566,6 +608,8 @@ export type HiveCreateWithoutApiaryInput = {
   frames?: Prisma.HiveFrameCreateNestedManyWithoutHiveInput
   queens?: Prisma.QueenCreateNestedManyWithoutHiveInput
   visits?: Prisma.HiveVisitCreateNestedManyWithoutHiveInput
+  feedings?: Prisma.FeedingCreateNestedManyWithoutHiveInput
+  diseases?: Prisma.DiseaseCreateNestedManyWithoutHiveInput
   harvests?: Prisma.HoneyHarvestCreateNestedManyWithoutHiveInput
 }
 
@@ -581,6 +625,8 @@ export type HiveUncheckedCreateWithoutApiaryInput = {
   frames?: Prisma.HiveFrameUncheckedCreateNestedManyWithoutHiveInput
   queens?: Prisma.QueenUncheckedCreateNestedManyWithoutHiveInput
   visits?: Prisma.HiveVisitUncheckedCreateNestedManyWithoutHiveInput
+  feedings?: Prisma.FeedingUncheckedCreateNestedManyWithoutHiveInput
+  diseases?: Prisma.DiseaseUncheckedCreateNestedManyWithoutHiveInput
   harvests?: Prisma.HoneyHarvestUncheckedCreateNestedManyWithoutHiveInput
 }
 
@@ -637,6 +683,8 @@ export type HiveCreateWithoutFramesInput = {
   apiary: Prisma.ApiaryCreateNestedOneWithoutHivesInput
   queens?: Prisma.QueenCreateNestedManyWithoutHiveInput
   visits?: Prisma.HiveVisitCreateNestedManyWithoutHiveInput
+  feedings?: Prisma.FeedingCreateNestedManyWithoutHiveInput
+  diseases?: Prisma.DiseaseCreateNestedManyWithoutHiveInput
   harvests?: Prisma.HoneyHarvestCreateNestedManyWithoutHiveInput
 }
 
@@ -652,6 +700,8 @@ export type HiveUncheckedCreateWithoutFramesInput = {
   updatedAt?: Date | string
   queens?: Prisma.QueenUncheckedCreateNestedManyWithoutHiveInput
   visits?: Prisma.HiveVisitUncheckedCreateNestedManyWithoutHiveInput
+  feedings?: Prisma.FeedingUncheckedCreateNestedManyWithoutHiveInput
+  diseases?: Prisma.DiseaseUncheckedCreateNestedManyWithoutHiveInput
   harvests?: Prisma.HoneyHarvestUncheckedCreateNestedManyWithoutHiveInput
 }
 
@@ -683,6 +733,8 @@ export type HiveUpdateWithoutFramesInput = {
   apiary?: Prisma.ApiaryUpdateOneRequiredWithoutHivesNestedInput
   queens?: Prisma.QueenUpdateManyWithoutHiveNestedInput
   visits?: Prisma.HiveVisitUpdateManyWithoutHiveNestedInput
+  feedings?: Prisma.FeedingUpdateManyWithoutHiveNestedInput
+  diseases?: Prisma.DiseaseUpdateManyWithoutHiveNestedInput
   harvests?: Prisma.HoneyHarvestUpdateManyWithoutHiveNestedInput
 }
 
@@ -698,6 +750,8 @@ export type HiveUncheckedUpdateWithoutFramesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   queens?: Prisma.QueenUncheckedUpdateManyWithoutHiveNestedInput
   visits?: Prisma.HiveVisitUncheckedUpdateManyWithoutHiveNestedInput
+  feedings?: Prisma.FeedingUncheckedUpdateManyWithoutHiveNestedInput
+  diseases?: Prisma.DiseaseUncheckedUpdateManyWithoutHiveNestedInput
   harvests?: Prisma.HoneyHarvestUncheckedUpdateManyWithoutHiveNestedInput
 }
 
@@ -713,6 +767,8 @@ export type HiveCreateWithoutQueensInput = {
   apiary: Prisma.ApiaryCreateNestedOneWithoutHivesInput
   frames?: Prisma.HiveFrameCreateNestedManyWithoutHiveInput
   visits?: Prisma.HiveVisitCreateNestedManyWithoutHiveInput
+  feedings?: Prisma.FeedingCreateNestedManyWithoutHiveInput
+  diseases?: Prisma.DiseaseCreateNestedManyWithoutHiveInput
   harvests?: Prisma.HoneyHarvestCreateNestedManyWithoutHiveInput
 }
 
@@ -728,6 +784,8 @@ export type HiveUncheckedCreateWithoutQueensInput = {
   updatedAt?: Date | string
   frames?: Prisma.HiveFrameUncheckedCreateNestedManyWithoutHiveInput
   visits?: Prisma.HiveVisitUncheckedCreateNestedManyWithoutHiveInput
+  feedings?: Prisma.FeedingUncheckedCreateNestedManyWithoutHiveInput
+  diseases?: Prisma.DiseaseUncheckedCreateNestedManyWithoutHiveInput
   harvests?: Prisma.HoneyHarvestUncheckedCreateNestedManyWithoutHiveInput
 }
 
@@ -759,6 +817,8 @@ export type HiveUpdateWithoutQueensInput = {
   apiary?: Prisma.ApiaryUpdateOneRequiredWithoutHivesNestedInput
   frames?: Prisma.HiveFrameUpdateManyWithoutHiveNestedInput
   visits?: Prisma.HiveVisitUpdateManyWithoutHiveNestedInput
+  feedings?: Prisma.FeedingUpdateManyWithoutHiveNestedInput
+  diseases?: Prisma.DiseaseUpdateManyWithoutHiveNestedInput
   harvests?: Prisma.HoneyHarvestUpdateManyWithoutHiveNestedInput
 }
 
@@ -774,6 +834,8 @@ export type HiveUncheckedUpdateWithoutQueensInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   frames?: Prisma.HiveFrameUncheckedUpdateManyWithoutHiveNestedInput
   visits?: Prisma.HiveVisitUncheckedUpdateManyWithoutHiveNestedInput
+  feedings?: Prisma.FeedingUncheckedUpdateManyWithoutHiveNestedInput
+  diseases?: Prisma.DiseaseUncheckedUpdateManyWithoutHiveNestedInput
   harvests?: Prisma.HoneyHarvestUncheckedUpdateManyWithoutHiveNestedInput
 }
 
@@ -789,6 +851,8 @@ export type HiveCreateWithoutVisitsInput = {
   apiary: Prisma.ApiaryCreateNestedOneWithoutHivesInput
   frames?: Prisma.HiveFrameCreateNestedManyWithoutHiveInput
   queens?: Prisma.QueenCreateNestedManyWithoutHiveInput
+  feedings?: Prisma.FeedingCreateNestedManyWithoutHiveInput
+  diseases?: Prisma.DiseaseCreateNestedManyWithoutHiveInput
   harvests?: Prisma.HoneyHarvestCreateNestedManyWithoutHiveInput
 }
 
@@ -804,6 +868,8 @@ export type HiveUncheckedCreateWithoutVisitsInput = {
   updatedAt?: Date | string
   frames?: Prisma.HiveFrameUncheckedCreateNestedManyWithoutHiveInput
   queens?: Prisma.QueenUncheckedCreateNestedManyWithoutHiveInput
+  feedings?: Prisma.FeedingUncheckedCreateNestedManyWithoutHiveInput
+  diseases?: Prisma.DiseaseUncheckedCreateNestedManyWithoutHiveInput
   harvests?: Prisma.HoneyHarvestUncheckedCreateNestedManyWithoutHiveInput
 }
 
@@ -835,6 +901,8 @@ export type HiveUpdateWithoutVisitsInput = {
   apiary?: Prisma.ApiaryUpdateOneRequiredWithoutHivesNestedInput
   frames?: Prisma.HiveFrameUpdateManyWithoutHiveNestedInput
   queens?: Prisma.QueenUpdateManyWithoutHiveNestedInput
+  feedings?: Prisma.FeedingUpdateManyWithoutHiveNestedInput
+  diseases?: Prisma.DiseaseUpdateManyWithoutHiveNestedInput
   harvests?: Prisma.HoneyHarvestUpdateManyWithoutHiveNestedInput
 }
 
@@ -850,6 +918,176 @@ export type HiveUncheckedUpdateWithoutVisitsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   frames?: Prisma.HiveFrameUncheckedUpdateManyWithoutHiveNestedInput
   queens?: Prisma.QueenUncheckedUpdateManyWithoutHiveNestedInput
+  feedings?: Prisma.FeedingUncheckedUpdateManyWithoutHiveNestedInput
+  diseases?: Prisma.DiseaseUncheckedUpdateManyWithoutHiveNestedInput
+  harvests?: Prisma.HoneyHarvestUncheckedUpdateManyWithoutHiveNestedInput
+}
+
+export type HiveCreateWithoutFeedingsInput = {
+  id?: string
+  hiveNumber: string
+  hiveType: $Enums.HiveType
+  hiveStatus?: $Enums.HiveStatus
+  installationDate?: Date | string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  apiary: Prisma.ApiaryCreateNestedOneWithoutHivesInput
+  frames?: Prisma.HiveFrameCreateNestedManyWithoutHiveInput
+  queens?: Prisma.QueenCreateNestedManyWithoutHiveInput
+  visits?: Prisma.HiveVisitCreateNestedManyWithoutHiveInput
+  diseases?: Prisma.DiseaseCreateNestedManyWithoutHiveInput
+  harvests?: Prisma.HoneyHarvestCreateNestedManyWithoutHiveInput
+}
+
+export type HiveUncheckedCreateWithoutFeedingsInput = {
+  id?: string
+  hiveNumber: string
+  hiveType: $Enums.HiveType
+  hiveStatus?: $Enums.HiveStatus
+  installationDate?: Date | string | null
+  notes?: string | null
+  apiaryId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  frames?: Prisma.HiveFrameUncheckedCreateNestedManyWithoutHiveInput
+  queens?: Prisma.QueenUncheckedCreateNestedManyWithoutHiveInput
+  visits?: Prisma.HiveVisitUncheckedCreateNestedManyWithoutHiveInput
+  diseases?: Prisma.DiseaseUncheckedCreateNestedManyWithoutHiveInput
+  harvests?: Prisma.HoneyHarvestUncheckedCreateNestedManyWithoutHiveInput
+}
+
+export type HiveCreateOrConnectWithoutFeedingsInput = {
+  where: Prisma.HiveWhereUniqueInput
+  create: Prisma.XOR<Prisma.HiveCreateWithoutFeedingsInput, Prisma.HiveUncheckedCreateWithoutFeedingsInput>
+}
+
+export type HiveUpsertWithoutFeedingsInput = {
+  update: Prisma.XOR<Prisma.HiveUpdateWithoutFeedingsInput, Prisma.HiveUncheckedUpdateWithoutFeedingsInput>
+  create: Prisma.XOR<Prisma.HiveCreateWithoutFeedingsInput, Prisma.HiveUncheckedCreateWithoutFeedingsInput>
+  where?: Prisma.HiveWhereInput
+}
+
+export type HiveUpdateToOneWithWhereWithoutFeedingsInput = {
+  where?: Prisma.HiveWhereInput
+  data: Prisma.XOR<Prisma.HiveUpdateWithoutFeedingsInput, Prisma.HiveUncheckedUpdateWithoutFeedingsInput>
+}
+
+export type HiveUpdateWithoutFeedingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  hiveNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  hiveType?: Prisma.EnumHiveTypeFieldUpdateOperationsInput | $Enums.HiveType
+  hiveStatus?: Prisma.EnumHiveStatusFieldUpdateOperationsInput | $Enums.HiveStatus
+  installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apiary?: Prisma.ApiaryUpdateOneRequiredWithoutHivesNestedInput
+  frames?: Prisma.HiveFrameUpdateManyWithoutHiveNestedInput
+  queens?: Prisma.QueenUpdateManyWithoutHiveNestedInput
+  visits?: Prisma.HiveVisitUpdateManyWithoutHiveNestedInput
+  diseases?: Prisma.DiseaseUpdateManyWithoutHiveNestedInput
+  harvests?: Prisma.HoneyHarvestUpdateManyWithoutHiveNestedInput
+}
+
+export type HiveUncheckedUpdateWithoutFeedingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  hiveNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  hiveType?: Prisma.EnumHiveTypeFieldUpdateOperationsInput | $Enums.HiveType
+  hiveStatus?: Prisma.EnumHiveStatusFieldUpdateOperationsInput | $Enums.HiveStatus
+  installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  apiaryId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  frames?: Prisma.HiveFrameUncheckedUpdateManyWithoutHiveNestedInput
+  queens?: Prisma.QueenUncheckedUpdateManyWithoutHiveNestedInput
+  visits?: Prisma.HiveVisitUncheckedUpdateManyWithoutHiveNestedInput
+  diseases?: Prisma.DiseaseUncheckedUpdateManyWithoutHiveNestedInput
+  harvests?: Prisma.HoneyHarvestUncheckedUpdateManyWithoutHiveNestedInput
+}
+
+export type HiveCreateWithoutDiseasesInput = {
+  id?: string
+  hiveNumber: string
+  hiveType: $Enums.HiveType
+  hiveStatus?: $Enums.HiveStatus
+  installationDate?: Date | string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  apiary: Prisma.ApiaryCreateNestedOneWithoutHivesInput
+  frames?: Prisma.HiveFrameCreateNestedManyWithoutHiveInput
+  queens?: Prisma.QueenCreateNestedManyWithoutHiveInput
+  visits?: Prisma.HiveVisitCreateNestedManyWithoutHiveInput
+  feedings?: Prisma.FeedingCreateNestedManyWithoutHiveInput
+  harvests?: Prisma.HoneyHarvestCreateNestedManyWithoutHiveInput
+}
+
+export type HiveUncheckedCreateWithoutDiseasesInput = {
+  id?: string
+  hiveNumber: string
+  hiveType: $Enums.HiveType
+  hiveStatus?: $Enums.HiveStatus
+  installationDate?: Date | string | null
+  notes?: string | null
+  apiaryId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  frames?: Prisma.HiveFrameUncheckedCreateNestedManyWithoutHiveInput
+  queens?: Prisma.QueenUncheckedCreateNestedManyWithoutHiveInput
+  visits?: Prisma.HiveVisitUncheckedCreateNestedManyWithoutHiveInput
+  feedings?: Prisma.FeedingUncheckedCreateNestedManyWithoutHiveInput
+  harvests?: Prisma.HoneyHarvestUncheckedCreateNestedManyWithoutHiveInput
+}
+
+export type HiveCreateOrConnectWithoutDiseasesInput = {
+  where: Prisma.HiveWhereUniqueInput
+  create: Prisma.XOR<Prisma.HiveCreateWithoutDiseasesInput, Prisma.HiveUncheckedCreateWithoutDiseasesInput>
+}
+
+export type HiveUpsertWithoutDiseasesInput = {
+  update: Prisma.XOR<Prisma.HiveUpdateWithoutDiseasesInput, Prisma.HiveUncheckedUpdateWithoutDiseasesInput>
+  create: Prisma.XOR<Prisma.HiveCreateWithoutDiseasesInput, Prisma.HiveUncheckedCreateWithoutDiseasesInput>
+  where?: Prisma.HiveWhereInput
+}
+
+export type HiveUpdateToOneWithWhereWithoutDiseasesInput = {
+  where?: Prisma.HiveWhereInput
+  data: Prisma.XOR<Prisma.HiveUpdateWithoutDiseasesInput, Prisma.HiveUncheckedUpdateWithoutDiseasesInput>
+}
+
+export type HiveUpdateWithoutDiseasesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  hiveNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  hiveType?: Prisma.EnumHiveTypeFieldUpdateOperationsInput | $Enums.HiveType
+  hiveStatus?: Prisma.EnumHiveStatusFieldUpdateOperationsInput | $Enums.HiveStatus
+  installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apiary?: Prisma.ApiaryUpdateOneRequiredWithoutHivesNestedInput
+  frames?: Prisma.HiveFrameUpdateManyWithoutHiveNestedInput
+  queens?: Prisma.QueenUpdateManyWithoutHiveNestedInput
+  visits?: Prisma.HiveVisitUpdateManyWithoutHiveNestedInput
+  feedings?: Prisma.FeedingUpdateManyWithoutHiveNestedInput
+  harvests?: Prisma.HoneyHarvestUpdateManyWithoutHiveNestedInput
+}
+
+export type HiveUncheckedUpdateWithoutDiseasesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  hiveNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  hiveType?: Prisma.EnumHiveTypeFieldUpdateOperationsInput | $Enums.HiveType
+  hiveStatus?: Prisma.EnumHiveStatusFieldUpdateOperationsInput | $Enums.HiveStatus
+  installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  apiaryId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  frames?: Prisma.HiveFrameUncheckedUpdateManyWithoutHiveNestedInput
+  queens?: Prisma.QueenUncheckedUpdateManyWithoutHiveNestedInput
+  visits?: Prisma.HiveVisitUncheckedUpdateManyWithoutHiveNestedInput
+  feedings?: Prisma.FeedingUncheckedUpdateManyWithoutHiveNestedInput
   harvests?: Prisma.HoneyHarvestUncheckedUpdateManyWithoutHiveNestedInput
 }
 
@@ -866,6 +1104,8 @@ export type HiveCreateWithoutHarvestsInput = {
   frames?: Prisma.HiveFrameCreateNestedManyWithoutHiveInput
   queens?: Prisma.QueenCreateNestedManyWithoutHiveInput
   visits?: Prisma.HiveVisitCreateNestedManyWithoutHiveInput
+  feedings?: Prisma.FeedingCreateNestedManyWithoutHiveInput
+  diseases?: Prisma.DiseaseCreateNestedManyWithoutHiveInput
 }
 
 export type HiveUncheckedCreateWithoutHarvestsInput = {
@@ -881,6 +1121,8 @@ export type HiveUncheckedCreateWithoutHarvestsInput = {
   frames?: Prisma.HiveFrameUncheckedCreateNestedManyWithoutHiveInput
   queens?: Prisma.QueenUncheckedCreateNestedManyWithoutHiveInput
   visits?: Prisma.HiveVisitUncheckedCreateNestedManyWithoutHiveInput
+  feedings?: Prisma.FeedingUncheckedCreateNestedManyWithoutHiveInput
+  diseases?: Prisma.DiseaseUncheckedCreateNestedManyWithoutHiveInput
 }
 
 export type HiveCreateOrConnectWithoutHarvestsInput = {
@@ -912,6 +1154,8 @@ export type HiveUpdateWithoutHarvestsInput = {
   frames?: Prisma.HiveFrameUpdateManyWithoutHiveNestedInput
   queens?: Prisma.QueenUpdateManyWithoutHiveNestedInput
   visits?: Prisma.HiveVisitUpdateManyWithoutHiveNestedInput
+  feedings?: Prisma.FeedingUpdateManyWithoutHiveNestedInput
+  diseases?: Prisma.DiseaseUpdateManyWithoutHiveNestedInput
 }
 
 export type HiveUncheckedUpdateWithoutHarvestsInput = {
@@ -927,6 +1171,8 @@ export type HiveUncheckedUpdateWithoutHarvestsInput = {
   frames?: Prisma.HiveFrameUncheckedUpdateManyWithoutHiveNestedInput
   queens?: Prisma.QueenUncheckedUpdateManyWithoutHiveNestedInput
   visits?: Prisma.HiveVisitUncheckedUpdateManyWithoutHiveNestedInput
+  feedings?: Prisma.FeedingUncheckedUpdateManyWithoutHiveNestedInput
+  diseases?: Prisma.DiseaseUncheckedUpdateManyWithoutHiveNestedInput
 }
 
 export type HiveCreateManyApiaryInput = {
@@ -952,6 +1198,8 @@ export type HiveUpdateWithoutApiaryInput = {
   frames?: Prisma.HiveFrameUpdateManyWithoutHiveNestedInput
   queens?: Prisma.QueenUpdateManyWithoutHiveNestedInput
   visits?: Prisma.HiveVisitUpdateManyWithoutHiveNestedInput
+  feedings?: Prisma.FeedingUpdateManyWithoutHiveNestedInput
+  diseases?: Prisma.DiseaseUpdateManyWithoutHiveNestedInput
   harvests?: Prisma.HoneyHarvestUpdateManyWithoutHiveNestedInput
 }
 
@@ -967,6 +1215,8 @@ export type HiveUncheckedUpdateWithoutApiaryInput = {
   frames?: Prisma.HiveFrameUncheckedUpdateManyWithoutHiveNestedInput
   queens?: Prisma.QueenUncheckedUpdateManyWithoutHiveNestedInput
   visits?: Prisma.HiveVisitUncheckedUpdateManyWithoutHiveNestedInput
+  feedings?: Prisma.FeedingUncheckedUpdateManyWithoutHiveNestedInput
+  diseases?: Prisma.DiseaseUncheckedUpdateManyWithoutHiveNestedInput
   harvests?: Prisma.HoneyHarvestUncheckedUpdateManyWithoutHiveNestedInput
 }
 
@@ -990,6 +1240,8 @@ export type HiveCountOutputType = {
   frames: number
   queens: number
   visits: number
+  feedings: number
+  diseases: number
   harvests: number
 }
 
@@ -997,6 +1249,8 @@ export type HiveCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   frames?: boolean | HiveCountOutputTypeCountFramesArgs
   queens?: boolean | HiveCountOutputTypeCountQueensArgs
   visits?: boolean | HiveCountOutputTypeCountVisitsArgs
+  feedings?: boolean | HiveCountOutputTypeCountFeedingsArgs
+  diseases?: boolean | HiveCountOutputTypeCountDiseasesArgs
   harvests?: boolean | HiveCountOutputTypeCountHarvestsArgs
 }
 
@@ -1034,6 +1288,20 @@ export type HiveCountOutputTypeCountVisitsArgs<ExtArgs extends runtime.Types.Ext
 /**
  * HiveCountOutputType without action
  */
+export type HiveCountOutputTypeCountFeedingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeedingWhereInput
+}
+
+/**
+ * HiveCountOutputType without action
+ */
+export type HiveCountOutputTypeCountDiseasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DiseaseWhereInput
+}
+
+/**
+ * HiveCountOutputType without action
+ */
 export type HiveCountOutputTypeCountHarvestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.HoneyHarvestWhereInput
 }
@@ -1053,6 +1321,8 @@ export type HiveSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   frames?: boolean | Prisma.Hive$framesArgs<ExtArgs>
   queens?: boolean | Prisma.Hive$queensArgs<ExtArgs>
   visits?: boolean | Prisma.Hive$visitsArgs<ExtArgs>
+  feedings?: boolean | Prisma.Hive$feedingsArgs<ExtArgs>
+  diseases?: boolean | Prisma.Hive$diseasesArgs<ExtArgs>
   harvests?: boolean | Prisma.Hive$harvestsArgs<ExtArgs>
   _count?: boolean | Prisma.HiveCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["hive"]>
@@ -1101,6 +1371,8 @@ export type HiveInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   frames?: boolean | Prisma.Hive$framesArgs<ExtArgs>
   queens?: boolean | Prisma.Hive$queensArgs<ExtArgs>
   visits?: boolean | Prisma.Hive$visitsArgs<ExtArgs>
+  feedings?: boolean | Prisma.Hive$feedingsArgs<ExtArgs>
+  diseases?: boolean | Prisma.Hive$diseasesArgs<ExtArgs>
   harvests?: boolean | Prisma.Hive$harvestsArgs<ExtArgs>
   _count?: boolean | Prisma.HiveCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1118,6 +1390,8 @@ export type $HivePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     frames: Prisma.$HiveFramePayload<ExtArgs>[]
     queens: Prisma.$QueenPayload<ExtArgs>[]
     visits: Prisma.$HiveVisitPayload<ExtArgs>[]
+    feedings: Prisma.$FeedingPayload<ExtArgs>[]
+    diseases: Prisma.$DiseasePayload<ExtArgs>[]
     harvests: Prisma.$HoneyHarvestPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1528,6 +1802,8 @@ export interface Prisma__HiveClient<T, Null = never, ExtArgs extends runtime.Typ
   frames<T extends Prisma.Hive$framesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Hive$framesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HiveFramePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   queens<T extends Prisma.Hive$queensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Hive$queensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QueenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   visits<T extends Prisma.Hive$visitsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Hive$visitsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HiveVisitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  feedings<T extends Prisma.Hive$feedingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Hive$feedingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeedingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  diseases<T extends Prisma.Hive$diseasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Hive$diseasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DiseasePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   harvests<T extends Prisma.Hive$harvestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Hive$harvestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HoneyHarvestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2037,6 +2313,54 @@ export type Hive$visitsArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   distinct?: Prisma.HiveVisitScalarFieldEnum | Prisma.HiveVisitScalarFieldEnum[]
+}
+
+/**
+ * Hive.feedings
+ */
+export type Hive$feedingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Feeding
+   */
+  select?: Prisma.FeedingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Feeding
+   */
+  omit?: Prisma.FeedingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeedingInclude<ExtArgs> | null
+  where?: Prisma.FeedingWhereInput
+  orderBy?: Prisma.FeedingOrderByWithRelationInput | Prisma.FeedingOrderByWithRelationInput[]
+  cursor?: Prisma.FeedingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeedingScalarFieldEnum | Prisma.FeedingScalarFieldEnum[]
+}
+
+/**
+ * Hive.diseases
+ */
+export type Hive$diseasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Disease
+   */
+  select?: Prisma.DiseaseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Disease
+   */
+  omit?: Prisma.DiseaseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DiseaseInclude<ExtArgs> | null
+  where?: Prisma.DiseaseWhereInput
+  orderBy?: Prisma.DiseaseOrderByWithRelationInput | Prisma.DiseaseOrderByWithRelationInput[]
+  cursor?: Prisma.DiseaseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DiseaseScalarFieldEnum | Prisma.DiseaseScalarFieldEnum[]
 }
 
 /**

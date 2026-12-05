@@ -9,23 +9,25 @@ export const feedingRepository = {
     tx?: Prisma.TransactionClient
   ) {
     if (tx) {
-      return tx.feeding.create({
-        data,
-      });
+      return tx.feeding.create({ data });
     }
 
-    return prisma.feeding.create({
-      data,
-    });
+    return prisma.feeding.create({ data });
   },
 
   // Get all Feedings of a Hive Visit
   async findAllByHiveVisitId(hiveVisitId: string) {
     return prisma.feeding.findMany({
       where: { hiveVisitId },
-      orderBy: {
-        createdAt: "desc",
-      },
+      orderBy: { createdAt: "desc" },
+    });
+  },
+
+  // Get all Feedings of a Hive
+  async findAllByHiveId(hiveId: string) {
+    return prisma.feeding.findMany({
+      where: { hiveId },
+      orderBy: { createdAt: "desc" },
     });
   },
 
