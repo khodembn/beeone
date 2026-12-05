@@ -8,21 +8,12 @@ import { AppError } from "../../utils/app-error.js";
 import { Prisma } from "../../generated/prisma/client.js";
 import prisma from "../../lib/prisma.js";
 
-const getOwnedHiveVisit = async (
-  hiveVisitId: string,
+// Check Hive ownership
+const getOwnedHive = async (
+  hiveId: string,
   ownerId: string
 ) => {
-  const visit = await hiveVisitRepository.findById(
-    hiveVisitId
-  );
-
-  if (!visit) {
-    throw new AppError("Hive visit not found", 404);
-  }
-
-  const hive = await hiveRepository.findById(
-    visit.hiveId
-  );
+  const hive = await hiveRepository.findById(hiveId);
 
   if (!hive) {
     throw new AppError("Hive not found", 404);
@@ -38,22 +29,121 @@ const getOwnedHiveVisit = async (
 
   if (apiary.ownerId !== ownerId) {
     throw new AppError(
-      "You do not have access to this hive visit",
+      "You do not have access to this hive",
       403
     );
   }
 
+  return hive;
+};
+
+// Check Hive Visit ownership
+const getOwnedHiveVisit = async (
+  hiveVisitId: string,
+  ownerId: string
+) => {
+  const visit = await hiveVisitRepository.findById(
+    hiveVisitId
+  );
+
+  if (!visit) {
+    throw new AppError("Hive visit not found", 404);
+  }
+
+  await getOwnedHive(visit.hiveId, ownerId);
+
   return visit;
 };
 
+// Check Feeding ownership through its Hive
+const getOwnedFeeding = async (
+  feedingId: string,
+  ownerId: string
+) => {
+  const feeding = await feedingRepository.findById(
+    feedingId
+  );
+
+  if (!feeding) {
+    throw new AppError("Feeding not found", 404);
+  }
+
+  await getOwnedHive(feeding.hiveId, ownerId);
+
+  return feeding;
+};
+
+// Shared creation logic
+const createFeedingRecord = async (
+  hiveId: string,
+  hiveVisitId: string | null,
+  data: CreateFeedingDto
+) => {
+  try {
+    return await prisma.$transaction(async (tx) => {
+      const feeding = await feedingRepository.create(
+        {
+          ...data,
+          amount: new Prisma.Decimal(data.amount),
+          hiveId,
+          hiveVisitId,
+        },
+        tx
+      );
+
+      // Update hasFeed only when Feeding belongs to a visit
+      if (hiveVisitId) {
+        await hiveVisitRepository.updateHasFeed(
+          hiveVisitId,
+          true,
+          tx
+        );
+      }
+
+      return feeding;
+    });
+  } catch (error) {
+    if (
+      hiveVisitId &&
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2002"
+    ) {
+      throw new AppError(
+        "This feed type is already registered for this hive visit",
+        409
+      );
+    }
+
+    throw error;
+  }
+};
+
 export const feedingService = {
-  // Create Feeding
-  async createFeeding(
+  // Create Feeding directly for a Hive
+  async createFeedingForHive(
+    hiveId: string,
+    ownerId: string,
+    data: CreateFeedingDto
+  ) {
+    await getOwnedHive(hiveId, ownerId);
+
+    return createFeedingRecord(
+      hiveId,
+      null,
+      data
+    );
+  },
+
+  // Create Feeding for a Hive Visit
+  async createFeedingForVisit(
     hiveVisitId: string,
     ownerId: string,
     data: CreateFeedingDto
   ) {
-    await getOwnedHiveVisit(hiveVisitId, ownerId);
+    const visit = await getOwnedHiveVisit(
+      hiveVisitId,
+      ownerId
+    );
 
     const existingFeeding =
       await feedingRepository.findByTypeAndHiveVisitId(
@@ -68,42 +158,25 @@ export const feedingService = {
       );
     }
 
-    try {
-      return await prisma.$transaction(async (tx) => {
-        const feeding = await feedingRepository.create(
-          {
-            ...data,
-            amount: new Prisma.Decimal(data.amount),
-            hiveVisitId,
-          },
-          tx
-        );
+    return createFeedingRecord(
+      visit.hiveId,
+      hiveVisitId,
+      data
+    );
+  },
 
-        await hiveVisitRepository.updateHasFeed(
-          hiveVisitId,
-          true,
-          tx
-        );
+  // Get all Feedings of a Hive
+  async getMyFeedingsByHiveId(
+    hiveId: string,
+    ownerId: string
+  ) {
+    await getOwnedHive(hiveId, ownerId);
 
-        return feeding;
-      });
-    } catch (error) {
-      if (
-        error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code === "P2002"
-      ) {
-        throw new AppError(
-          "This feed type is already registered for this hive visit",
-          409
-        );
-      }
-
-      throw error;
-    }
+    return feedingRepository.findAllByHiveId(hiveId);
   },
 
   // Get all Feedings of a Hive Visit
-  async getMyFeedings(
+  async getMyFeedingsByHiveVisitId(
     hiveVisitId: string,
     ownerId: string
   ) {
@@ -119,20 +192,7 @@ export const feedingService = {
     feedingId: string,
     ownerId: string
   ) {
-    const feeding = await feedingRepository.findById(
-      feedingId
-    );
-
-    if (!feeding) {
-      throw new AppError("Feeding not found", 404);
-    }
-
-    await getOwnedHiveVisit(
-      feeding.hiveVisitId,
-      ownerId
-    );
-
-    return feeding;
+    return getOwnedFeeding(feedingId, ownerId);
   },
 
   // Update Feeding
@@ -141,16 +201,8 @@ export const feedingService = {
     ownerId: string,
     data: UpdateFeedingDto
   ) {
-    const feeding = await feedingRepository.findById(
-      feedingId
-    );
-
-    if (!feeding) {
-      throw new AppError("Feeding not found", 404);
-    }
-
-    await getOwnedHiveVisit(
-      feeding.hiveVisitId,
+    const feeding = await getOwnedFeeding(
+      feedingId,
       ownerId
     );
 
@@ -184,21 +236,23 @@ export const feedingService = {
       );
     }
 
-    // Prevent duplicate feed types within the same visit
-    const existingFeeding =
-      await feedingRepository.findByTypeAndHiveVisitId(
-        feeding.hiveVisitId,
-        finalFeedType
-      );
+    // Prevent duplicate feed types only within the same visit
+    if (feeding.hiveVisitId) {
+      const existingFeeding =
+        await feedingRepository.findByTypeAndHiveVisitId(
+          feeding.hiveVisitId,
+          finalFeedType
+        );
 
-    if (
-      existingFeeding &&
-      existingFeeding.id !== feedingId
-    ) {
-      throw new AppError(
-        "This feed type is already registered for this hive visit",
-        409
-      );
+      if (
+        existingFeeding &&
+        existingFeeding.id !== feedingId
+      ) {
+        throw new AppError(
+          "This feed type is already registered for this hive visit",
+          409
+        );
+      }
     }
 
     const updateData = {
@@ -211,7 +265,6 @@ export const feedingService = {
       }),
     };
 
-    // Handle duplicate constraint errors from the database
     try {
       return await feedingRepository.update(
         feedingId,
@@ -219,6 +272,7 @@ export const feedingService = {
       );
     } catch (error) {
       if (
+        feeding.hiveVisitId &&
         error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === "P2002"
       ) {
@@ -237,30 +291,32 @@ export const feedingService = {
     feedingId: string,
     ownerId: string
   ) {
-    const feeding = await feedingRepository.findById(
-      feedingId
-    );
-
-    if (!feeding) {
-      throw new AppError("Feeding not found", 404);
-    }
-
-    await getOwnedHiveVisit(
-      feeding.hiveVisitId,
+    const feeding = await getOwnedFeeding(
+      feedingId,
       ownerId
     );
 
+    // Independent Feeding: no HiveVisit relation to update
+    if (!feeding.hiveVisitId) {
+      await feedingRepository.delete(feedingId);
+
+      return {
+        message: "Feeding deleted successfully",
+      };
+    }
+
+    // Visit-related Feeding
     await prisma.$transaction(async (tx) => {
       await feedingRepository.delete(feedingId, tx);
 
       const remainingFeedings =
         await feedingRepository.countByHiveVisitId(
-          feeding.hiveVisitId,
+          feeding.hiveVisitId!,
           tx
         );
 
       await hiveVisitRepository.updateHasFeed(
-        feeding.hiveVisitId,
+        feeding.hiveVisitId!,
         remainingFeedings > 0,
         tx
       );

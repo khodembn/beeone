@@ -183,6 +183,7 @@ export const FeedingScalarFieldEnum = {
   amount: 'amount',
   unit: 'unit',
   notes: 'notes',
+  hiveId: 'hiveId',
   hiveVisitId: 'hiveVisitId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -200,6 +201,7 @@ export const DiseaseScalarFieldEnum = {
   notes: 'notes',
   diagnosisDate: 'diagnosisDate',
   isActive: 'isActive',
+  hiveId: 'hiveId',
   hiveVisitId: 'hiveVisitId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
