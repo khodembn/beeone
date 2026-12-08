@@ -18,6 +18,7 @@ export const apiaryRepository = {
         longitude: data.longitude,
         description: data.description,
         ownerId: data.ownerId,
+        
       },
     });
   },

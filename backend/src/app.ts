@@ -2,6 +2,10 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
+
+import swaggerUi from "swagger-ui-express";
+import { swaggerSpec } from "./config/swagger.js";
+
 import authRoutes from "./modules/auth/auth.routes.js";
 import { errorHandler } from "./middlewares/error.middleware.js";
 import { userRoutes } from "./modules/user/index.js";
@@ -15,6 +19,7 @@ import feedingRoutes from "./modules/feeding/feeding-routes.js";
 import diseasePhotoRoutes from "./modules/disease-photo/disease-photo.routes.js";
 import treatmentRoutes from "./modules/treatment/treatment.routes.js";
 import honeyHarvestRoutes from "./modules/honey-harvest/honey-harvest.routes.js";
+import dashboardRoutes from "./modules/dashboard/dashboard.routes.js";
 
 
 const app = express();
@@ -43,7 +48,9 @@ app.use("/api", feedingRoutes);
 app.use("/api", diseasePhotoRoutes);
 app.use("/api", treatmentRoutes);
 app.use("/api", honeyHarvestRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
+app.use("/api-docs",swaggerUi.serve,swaggerUi.setup(swaggerSpec));
 
 app.use((req, res) => {
   return res.status(404).json({
