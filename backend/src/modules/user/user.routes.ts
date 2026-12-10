@@ -1,3 +1,4 @@
+
 import { Router } from "express";
 import { userController } from "./user.controller.js";
 import { authMiddleware } from "../../middlewares/auth.middleware.js";
@@ -6,12 +7,20 @@ import { updateUserSchema } from "./dto/update-user.dto.js";
 
 const router = Router();
 
+// =====================================================
+// SWAGGER TAGS
+// =====================================================
+
 /**
  * @swagger
  * tags:
  *   name: Users
  *   description: Current user profile management
  */
+
+// =====================================================
+// SWAGGER SCHEMAS
+// =====================================================
 
 /**
  * @swagger
@@ -42,22 +51,27 @@ const router = Router();
  *         id:
  *           type: string
  *           format: uuid
+ *           example: "550e8400-e29b-41d4-a716-446655440000"
  *         fullName:
  *           type: string
+ *           example: "Mobina Miri"
  *         email:
  *           type: string
  *           nullable: true
+ *           example: "mobina@example.com"
  *         phoneNumber:
  *           type: string
+ *           nullable: true
+ *           example: "09123456789"
  */
 
 // =====================================================
-// CURRENT USER PROFILE
+// GET CURRENT USER PROFILE
 // =====================================================
 
 /**
  * @swagger
- * /me:
+ * /api/users/me:
  *   get:
  *     summary: Get current user profile
  *     description: Retrieve the profile information of the authenticated user.
@@ -67,8 +81,12 @@ const router = Router();
  *     responses:
  *       200:
  *         description: User profile retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/UserProfile'
  *       401:
- *         description: Unauthorized
+ *         description: Unauthorized - Authentication token is missing or invalid
  *       404:
  *         description: User not found
  */
@@ -78,9 +96,13 @@ router.get(
   userController.getProfile
 );
 
+// =====================================================
+// UPDATE CURRENT USER PROFILE
+// =====================================================
+
 /**
  * @swagger
- * /me:
+ * /api/users/me:
  *   patch:
  *     summary: Update current user profile
  *     description: Update one or more fields of the authenticated user's profile.
@@ -100,10 +122,14 @@ router.get(
  *     responses:
  *       200:
  *         description: User profile updated successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/UserProfile'
  *       400:
  *         description: Invalid input or no fields provided
  *       401:
- *         description: Unauthorized
+ *         description: Unauthorized - Authentication token is missing or invalid
  *       404:
  *         description: User not found
  */
@@ -114,9 +140,13 @@ router.patch(
   userController.updateProfile
 );
 
+// =====================================================
+// DELETE CURRENT USER ACCOUNT
+// =====================================================
+
 /**
  * @swagger
- * /me:
+ * /api/users/me:
  *   delete:
  *     summary: Delete current user account
  *     description: Delete the authenticated user's account.
@@ -127,7 +157,7 @@ router.patch(
  *       200:
  *         description: User account deleted successfully
  *       401:
- *         description: Unauthorized
+ *         description: Unauthorized - Authentication token is missing or invalid
  *       404:
  *         description: User not found
  */

@@ -8,7 +8,7 @@ import { swaggerSpec } from "./config/swagger.js";
 
 import authRoutes from "./modules/auth/auth.routes.js";
 import { errorHandler } from "./middlewares/error.middleware.js";
-import { userRoutes } from "./modules/user/index.js";
+
 import apiaryRoutes from "./modules/apiary/apiary.routes.js";
 import hiveRoutes from "./modules/hive/hive.routes.js";
 import hiveFrameRoutes from "./modules/hive-frame/hive-frame.routes.js";
@@ -20,7 +20,7 @@ import diseasePhotoRoutes from "./modules/disease-photo/disease-photo.routes.js"
 import treatmentRoutes from "./modules/treatment/treatment.routes.js";
 import honeyHarvestRoutes from "./modules/honey-harvest/honey-harvest.routes.js";
 import dashboardRoutes from "./modules/dashboard/dashboard.routes.js";
-
+import userRoutes from "./modules/user/user.routes.js";
 
 const app = express();
 
